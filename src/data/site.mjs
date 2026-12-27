@@ -4,7 +4,7 @@
  * SITE_URL and FORM_ENDPOINT come from the environment at build time (see docs/DEPLOYMENT.md).
  */
 export const SITE = {
-  brand: 'Sentinel', // placeholder brand name, same as the existing portal
+  brand: 'AISecurities-Tech', // brand name
   tagline: 'We make enterprise cybersecurity simple, visible and manageable.',
   url: (process.env.SITE_URL || '').replace(/\/$/, ''), // empty = canonical URLs left out
   sitemapUrl: (process.env.SITE_URL || 'https://www.example.com').replace(/\/$/, ''),
