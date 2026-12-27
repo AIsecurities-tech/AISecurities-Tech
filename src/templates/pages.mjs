@@ -49,7 +49,14 @@ export function home() {
   const counts = countStatus(allFeatures);
   const protectTabs = `<div class="tabs" data-tabs>
     <div class="tab-list" role="tablist" aria-label="What we protect">${PROTECT.map((p, i) => `<button type="button" role="tab" id="pt-${p.id}" aria-controls="pp-${p.id}" aria-selected="${i === 0}" class="tab">${icon(p.icon)}<span>${esc(p.title)}</span></button>`).join('')}</div>
-    ${PROTECT.map((p, i) => `<div class="tab-panel" role="tabpanel" id="pp-${p.id}" aria-labelledby="pt-${p.id}"${i ? ' data-hidden' : ''}><div class="tab-panel-inner"><div><h3>${esc(p.title)}</h3><p>${esc(p.text)}</p>${checkList(p.points)}${btn(p.href, `Explore ${p.title.toLowerCase()}`, 'link')}</div><div class="tab-art" aria-hidden="true">${icon(p.icon)}</div></div></div>`).join('')}
+    ${PROTECT.map((p, i) => `<div class="tab-panel" role="tabpanel" id="pp-${p.id}" aria-labelledby="pt-${p.id}"${i ? ' data-hidden' : ''}><div class="tab-panel-inner">
+      <div class="tp-copy">
+        <div class="tp-head"><span class="card-ico">${icon(p.icon)}</span>${badge(p.status)}</div>
+        <h3>${esc(p.title)}</h3><p>${esc(p.text)}</p>${checkList(p.points)}
+        <div class="tp-links"><a class="btn btn-primary" href="${p.href}">Explore ${esc(p.title.toLowerCase())}${icon('arrow', 'btn-ico')}</a>${p.services.map(([h, l]) => `<a class="text-link" href="${h}">${esc(l)} ${icon('arrow')}</a>`).join('')}</div>
+      </div>
+      ${browserFrame(`${p.url} · example checks`, `<ul class="tp-checks">${p.checks.map(([st, t], k) => `<li class="tp-${st}" style="--k:${k}"><span class="tp-mark" aria-hidden="true"></span><span>${esc(t)}</span><span class="tp-word">${st === 'bad' ? 'Fix' : st === 'warn' ? 'Review' : 'Pass'}</span></li>`).join('')}</ul><p class="tp-note">${p.status === 'planned' ? 'Planned service. Illustrative example of a future result.' : 'Illustrative example. Real results appear in your portal after an analyst reviews them.'}</p>`, 'tp-frame')}
+    </div></div>`).join('')}
   </div>`;
   const core = ['unified-security-management', 'attack-surface-management', 'vulnerability-management', 'application-security', 'api-security', 'cloud-security', 'devsecops', 'compliance'].map(moduleBySlug);
   const featuredServices = ['vapt', 'web-application-penetration-testing', 'api-security-testing', 'cloud-security-assessment', 'attack-surface-management', 'ai-llm-security-assessment'].map(serviceBySlug);
@@ -64,7 +71,6 @@ export function home() {
       <div class="rot-line" data-reveal data-rotator="${esc(JSON.stringify(HERO_ROTATOR))}">
         <span class="rot-ico" aria-hidden="true">${icon('sparkle')}</span>
         <p class="rot-text" data-rot-text>${esc(HERO_ROTATOR[0][1])}</p>
-        <span class="rot-count" aria-hidden="true" data-rot-count>01 / ${HERO_ROTATOR.length}</span>
         <button class="rot-pause" type="button" data-rot-pause aria-pressed="false" aria-label="Pause the rotating highlights">${icon('pause', 'i-pause')}${icon('play', 'i-play')}</button>
         <span class="rot-bar" aria-hidden="true" data-rot-bar></span>
       </div>

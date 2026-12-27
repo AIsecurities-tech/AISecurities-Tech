@@ -1,5 +1,5 @@
 import { AI_CHAT, AI_FRAMEWORKS, AI_GUARDRAILS, AI_PAGES, AI_PROVIDERS, AI_SECTIONS } from '../data/ai.mjs';
-import { ARTICLES, INDUSTRIES, PLANS, PRICING_FAQ, SOLUTIONS } from '../data/content.mjs';
+import { ARTICLES, HOW_IT_WORKS, INDUSTRIES, PLANS, PRICING_FAQ, SOLUTIONS } from '../data/content.mjs';
 import { EXAMPLES, MODULES } from '../data/modules.mjs';
 import { SERVICES, SERVICE_GROUPS, SHARED_FAQ, STEPS } from '../data/services.mjs';
 import { SITE } from '../data/site.mjs';
@@ -194,12 +194,48 @@ ${ctaBand({ primary: ['/contact/', 'Talk to Sales'] })}`;
 }
 
 export function aboutPage() {
-  const values = [['eye', 'Clarity', 'Security explained so that anyone in your business can act on it.'], ['shieldCheck', 'Safety', 'Authorised, scope-controlled and non-destructive testing, always.'], ['users', 'Accountability', 'People review every finding and approve every AI result.'], ['lock', 'Respect for your data', 'Isolated workspaces, your chosen region and no AI training on your data.']];
-  const body = `${pageHero({ crumbs: [['/', 'Home'], ['/about/', 'About us']], kicker: 'About us', title: 'We make enterprise cybersecurity <span class="grad">simple, visible and manageable</span>', lead: 'We combine one unified platform with expert security engineers, so businesses of every size can see their risks, fix what matters and prove it.' })}
-${section(`<div class="split"><div>${sectionHead({ kicker: 'Our mission', title: 'Security you can understand', id: 'mi-h' })}</div><div class="prose" data-reveal><p>Most businesses do not lack security tools. They lack a clear answer to three questions: are we exposed, are we fixing it, and can we prove it?</p><p>We built one platform that answers those questions across applications, APIs, cloud, networks, identities and AI, and we pair it with engineers who test safely and review every finding.</p><p class="muted small">Company history, leadership and office details will be added here once confirmed.</p></div></div>`, { label: 'mi-h' })}
-${section(`${sectionHead({ kicker: 'What we value', title: 'How we work', center: true, id: 'va-h' })}${grid(values.map(([ic, t, x], i) => `<article class="card why-card" data-reveal style="--i:${i}"><span class="card-ico">${icon(ic)}</span><h3>${esc(t)}</h3><p>${esc(x)}</p></article>`), 4)}`, { label: 'va-h', cls: 'tint' })}
+  const questions = [['radar', 'Are we exposed?', 'Every domain, app, API, cloud account and server you run, in one view.'], ['refresh', 'Are we fixing it?', 'Owners, deadlines and retests that confirm each fix.'], ['award', 'Can we prove it?', 'Reports, compliance mapping and a certificate anyone can verify.']];
+  const visual = `<div class="about-visual" aria-hidden="true"><p class="eyebrow">The three questions we answer</p>${questions.map(([ic, q, a], i) => `<div class="aq" style="--k:${i}"><span class="card-ico">${icon(ic)}</span><div><b>${esc(q)}</b><span>${esc(a)}</span></div></div>`).join('')}</div>`;
+  const pillars = [
+    ['layers', 'A unified platform', 'One place to discover, test, prioritise, fix and prove security across applications, APIs, cloud, networks and identities.', [['/platform/', 'Explore the platform']]],
+    ['users', 'Expert security services', 'Security engineers who run authorised penetration tests and assessments, and review every finding before you see it.', [['/services/', 'See our services']]],
+    ['sparkle', 'AI security', 'AI that helps our engineers explain and fix faster, and security testing for the AI systems your business builds.', [['/ai-security/', 'Visit the AI Security Center']]],
+  ];
+  const values = [
+    ['eye', 'Clarity', 'Security explained so anyone in your business can act on it, with technical depth for the people who need it.'],
+    ['shieldCheck', 'Safety', 'Authorised, scope-controlled and non-destructive testing. Your emergency contact can stop everything at once.'],
+    ['users', 'Accountability', 'A second person reviews every finding and approves every intrusive test and every AI result.'],
+    ['check', 'Honesty', 'We label what is available today and what is planned. No invented customers, numbers or certifications.'],
+    ['lock', 'Privacy', 'Isolated client workspaces, the data region you choose, and your data never used to train AI models.'],
+    ['link', 'Partnership', 'We work alongside your team, in your tools and your language, until each fix is verified.'],
+  ];
+  const audiences = [
+    ['briefcase', 'Business owners and CEOs', 'One honest answer to “how secure are we?”, in plain language.'],
+    ['trend', 'CISOs and CTOs', 'Risk ranked by real-world danger, trends and board-ready reports.'],
+    ['server', 'IT and security managers', 'One list of issues with owners, deadlines and retests.'],
+    ['code', 'Developers and DevOps', 'Evidence and fix steps they can ship the same day.'],
+    ['flag', 'Compliance and audit teams', 'Results mapped to the frameworks you answer to, with evidence.'],
+    ['building', 'MSSPs and security partners', 'Many clients from one platform, each in an isolated workspace.'],
+  ];
+  const promises = ['We never test anything you have not proved you own', 'We never test outside the scope and window you sign', 'We never use destructive tests or exposed credentials', 'We never show you an unreviewed finding', 'We never use your data to train AI models', 'We never claim a certification we do not hold'];
+  const facts = [[5, 'cloud platforms supported'], [MODULES.length, 'platform capability areas'], [SERVICES.length, 'security services'], [6, 'access roles, checked on every request']];
+  const body = `${pageHero({ crumbs: [['/', 'Home'], ['/about/', 'About us']], kicker: 'About us', title: 'We make enterprise cybersecurity <span class="grad">simple, visible and manageable</span>', lead: `${SITE.brand} combines one unified platform with expert security engineers, so businesses of every size can see their risks, fix what matters and prove it.`, ctas: [btn('/consultation/', 'Talk to a Security Expert'), btn('/platform/', 'Explore the platform', 'secondary', '')], visual, cls: 'about-hero' })}
+${section(`<div class="split about-story"><div>${sectionHead({ kicker: 'Our story', title: 'Security tools were never the problem. Clarity was.', id: 'st-h' })}<div class="prose" data-reveal><p>Most businesses already pay for scanners, consultants and dashboards. Yet when leadership asks whether the company is secure, nobody can give a clear answer.</p><p>Scanners produce thousands of alerts. Annual pentests are out of date a month later. Evidence for auditors is scattered across email and spreadsheets.</p><p>We built ${esc(SITE.brand)} to close that gap: one platform that sees everything you expose, engineers who test it safely, and plain-language results that turn into verified fixes.</p></div></div>
+<blockquote class="about-quote" data-reveal><span class="aq-mark" aria-hidden="true">“</span><p>Security is not a scan. It is the whole journey from discovering a risk to proving it is fixed.</p><footer>Our guiding principle</footer></blockquote></div>`, { label: 'st-h' })}
+${section(`${sectionHead({ kicker: 'What we do', title: 'One company, three ways to protect you', center: true, id: 'wd-h' })}<div class="grid g3">${pillars.map(([ic, t, x, links], i) => `<article class="card pillar" data-reveal style="--i:${i}"><span class="pillar-ico">${icon(ic)}</span><h3>${esc(t)}</h3><p>${esc(x)}</p><div class="link-row">${links.map(([h, l]) => `<a class="text-link" href="${h}">${esc(l)} ${icon('arrow')}</a>`).join('')}</div></article>`).join('')}</div>
+<ul class="stats" data-reveal aria-label="${esc(SITE.brand)} in numbers">${facts.map(([n, l]) => `<li><b data-count="${n}">${n}</b><span>${esc(l)}</span></li>`).join('')}</ul>`, { label: 'wd-h', cls: 'tint' })}
+${section(`${sectionHead({ kicker: 'What we value', title: 'How we work, every day', center: true, id: 'va-h' })}${grid(values.map(([ic, t, x], i) => `<article class="card why-card" data-reveal style="--i:${i}"><span class="card-ico">${icon(ic)}</span><h3>${esc(t)}</h3><p>${esc(x)}</p></article>`), 3)}`, { label: 'va-h' })}
+${section(`${sectionHead({ kicker: 'Our approach', title: 'From first scan to proof it is fixed', center: true, id: 'ap-h' })}${steps(HOW_IT_WORKS)}`, { label: 'ap-h', cls: 'tint' })}
+${section(`${sectionHead({ kicker: 'Who we work with', title: 'Built for everyone who owns security', lead: 'The same results, presented for the people who fund, run, fix and audit security.', center: true, id: 'ww-h' })}${grid(audiences.map(([ic, t, x], i) => `<article class="card audience" data-reveal style="--i:${i}"><span class="card-ico">${icon(ic)}</span><div><h3>${esc(t)}</h3><p>${esc(x)}</p></div></article>`), 3)}
+<div class="pill-row center about-ind" data-reveal><p class="eco-label">Industries we serve</p><ul class="tiles tiles-strong">${INDUSTRIES.map((d) => `<li><a href="/industries/${d.slug}/">${esc(d.title)}</a></li>`).join('')}</ul></div>`, { label: 'ww-h' })}
+${section(`<div class="split">${sectionHead({ kicker: 'Our commitments', title: 'Promises we build into the platform', lead: 'Not policies on paper: each one is enforced in the product and recorded in the audit log.', id: 'cm-h' })}<div data-reveal><ul class="promises">${promises.map((x, i) => `<li style="--k:${i}">${icon('shieldCheck')}<span>${esc(x)}</span></li>`).join('')}</ul><a class="text-link" href="/trust/">Read our trust and security approach ${icon('arrow')}</a></div></div>`, { label: 'cm-h', cls: 'tint' })}
+${section(`${sectionHead({ kicker: 'Work with us', title: 'Let us start a conversation', center: true, id: 'wu-h' })}${grid([
+    linkCard({ href: '/consultation/', ic: 'shieldCheck', title: 'Become a client', text: 'Tell us what you need to protect. A security expert replies within one business day.' }, 0),
+    linkCard({ href: '/contact/', ic: 'building', title: 'Partner with us', text: 'MSSPs and consultancies can run their clients on the platform.' }, 1),
+    linkCard({ href: '/trust/#disclosure', ic: 'bug', title: 'Report a vulnerability', text: 'Found an issue in our website or platform? Tell us responsibly.' }, 2),
+  ], 3)}<p class="muted small center about-note">Company registration, leadership and office details will be added here once confirmed.</p>`, { label: 'wu-h' })}
 ${ctaBand()}`;
-  return { path: '/about/', title: 'About us', description: 'We make enterprise cybersecurity simple, visible and manageable, with one unified platform and expert security engineers.', body };
+  return { path: '/about/', title: 'About us', description: `${SITE.brand} makes enterprise cybersecurity simple, visible and manageable, with one unified platform, expert security engineers and AI security.`, body };
 }
 
 const contactAside = () => `<aside class="contact-aside" data-reveal>
