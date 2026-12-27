@@ -20,7 +20,7 @@ export const SITE = {
     { label: 'GitHub', short: 'GH', href: '' },
     { label: 'YouTube', short: 'YT', href: '' },
   ],
-  portalUrl: '', // link to the customer portal sign-in once hosted
+  portalUrl: (process.env.PORTAL_URL || '').replace(/\/$/, ''), // customer portal origin; empty = login page says it is not connected yet
 };
 
 /** Feature status. Every feature on the site carries one. */

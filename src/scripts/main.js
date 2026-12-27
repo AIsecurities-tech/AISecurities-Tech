@@ -206,6 +206,54 @@
     renderPrices();
   }
 
+  /* Login: hands off to the customer portal. The website never receives a password. */
+  var loginStatus = document.querySelector('[data-login-status]');
+  if (loginStatus) (function () {
+    var portal = (window.SITE_CONFIG || {}).portalUrl || '', mail = (window.SITE_CONFIG || {}).email || '';
+    var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/, DOMAIN_RE = /^([a-z0-9-]+\.)+[a-z]{2,}$/i;
+    function go(path, params) {
+      if (!portal) {
+        loginStatus.className = 'form-status info';
+        loginStatus.innerHTML = 'The customer portal is not connected to this website yet. Existing customers can use the portal link from their onboarding email, or write to <a href="mailto:' + mail + '">' + mail + '</a>.';
+        return;
+      }
+      var q = new URLSearchParams(params || {}).toString();
+      loginStatus.className = 'form-status'; loginStatus.textContent = 'Opening secure sign-in…';
+      window.location.assign(portal + path + (q ? '?' + q : ''));
+    }
+    function fieldError(input, msg) {
+      var err = document.getElementById(input.id + '-err');
+      input.setAttribute('aria-invalid', msg ? 'true' : 'false'); if (err) err.textContent = msg || '';
+      if (msg) input.focus();
+      return !msg;
+    }
+    document.querySelectorAll('[data-sso]').forEach(function (b) {
+      b.addEventListener('click', function () { go('/auth/sso/' + b.getAttribute('data-sso')); });
+    });
+    var toggle = document.querySelector('[data-sso-toggle]'), orgForm = document.querySelector('[data-sso-form]');
+    toggle.addEventListener('click', function () {
+      var open = orgForm.hidden; orgForm.hidden = !open; toggle.setAttribute('aria-expanded', String(open));
+      if (open) orgForm.querySelector('input').focus();
+    });
+    orgForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var input = orgForm.querySelector('input'), v = input.value.trim().toLowerCase(), domain = v.indexOf('@') > -1 ? v.split('@').pop() : v;
+      if (!fieldError(input, DOMAIN_RE.test(domain) ? '' : 'Enter your work email or your company domain, like company.com.')) return;
+      go('/auth/sso', { domain: domain });
+    });
+    var emailForm = document.querySelector('[data-login-form]');
+    emailForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var input = emailForm.querySelector('input'), v = input.value.trim();
+      if (!fieldError(input, !v ? 'Enter your work email.' : EMAIL_RE.test(v) ? '' : 'Enter an email like you@company.com.')) return;
+      go('/', { email: v });
+    });
+    document.querySelector('[data-forgot]').addEventListener('click', function () {
+      var v = emailForm.querySelector('input').value.trim();
+      go('/auth/password/forgot', EMAIL_RE.test(v) ? { email: v } : {});
+    });
+  })();
+
   /* Cookie page: clear saved preferences. */
   var clear = document.querySelector('[data-clear-prefs]');
   if (clear) clear.addEventListener('click', function () {

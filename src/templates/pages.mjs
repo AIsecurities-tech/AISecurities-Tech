@@ -3,7 +3,7 @@ import { ARTICLES, CHALLENGES, ECOSYSTEM, HERO_ROTATOR, HOME_FAQ, HOW_IT_WORKS, 
 import { EXAMPLES, MODULES, MODULE_GROUPS } from '../data/modules.mjs';
 import { SERVICES, SERVICE_GROUPS, SHARED_FAQ, STEPS } from '../data/services.mjs';
 import { SITE, STATUS } from '../data/site.mjs';
-import { badge, breadcrumb, browserFrame, btn, chatMock, checkList, ctaBand, dashboardMock, faq, featureCard, finding, grid, heroVisual, linkCard, pageHero, section, sectionHead, statusLegend, steps, tiles } from './components.mjs';
+import { badge, breadcrumb, browserFrame, btn, chatMock, checkList, ctaBand, dashboardMock, faq, featureCard, finding, grid, heroVisual, linkCard, pageHero, plansBlock, section, sectionHead, statusLegend, steps, tiles } from './components.mjs';
 import { icon } from './icons.mjs';
 import { esc } from './layout.mjs';
 
@@ -136,6 +136,7 @@ ${grid(WHY.map(([ic, t, x], i) => `<article class="card why-card" data-reveal st
 ${section(`${sectionHead({ kicker: 'Security insights', title: 'Resources to help you decide', center: true, id: 'rs-h' })}
 ${grid([...ARTICLES.map((a, i) => linkCard({ href: `/blog/${a.slug}/`, ic: a.icon, title: a.title, text: a.summary }, i)), linkCard({ href: '/sample-report/', ic: 'award', title: 'Sample security report', text: 'See how findings are explained: plain language first, technical details for engineers.' }, 3)], 4)}`, { label: 'rs-h' })}
 
+${section(`${sectionHead({ kicker: 'Plans and pricing', title: 'Simple plans in INR or USD', lead: 'From ₹1,999 to ₹11,999 a month. Every plan includes ownership proof, signed scopes, the emergency stop and analyst-reviewed findings.', center: true, id: 'pl-h' })}${plansBlock({ level: 'h3' })}<div class="center-cta" data-reveal>${btn('/pricing/', 'Compare plans in detail', 'secondary')}</div>`, { label: 'pl-h', cls: 'tint', id: 'plans' })}
 ${faq(HOME_FAQ)}
 ${ctaBand()}`;
   return { path: '/', title: 'One platform. Complete cybersecurity. Total visibility.', description: 'Unified cybersecurity for applications, APIs, cloud, networks, identities and AI: discover risks, prioritise threats, simplify compliance and prove every fix.', body, faq: HOME_FAQ };
@@ -145,7 +146,7 @@ ${ctaBand()}`;
 export function platformOverview() {
   const counts = countStatus(allFeatures);
   const groups = MODULE_GROUPS.map((g) => `<div class="group" data-reveal><h3 class="group-title">${esc(g.title)}</h3>${grid(MODULES.filter((m) => m.group === g.id).map((m, i) => linkCard({ href: `/platform/${m.slug}/`, ic: m.icon, title: m.title, text: m.oneLine, impact: m.impact }, i)), 4)}</div>`).join('');
-  const body = `${pageHero({ crumbs: [['/', 'Home'], ['/platform/', 'Platform']], kicker: 'The platform', title: 'One platform for your <span class="grad">entire security posture</span>', lead: 'Discover what you expose, test it safely, fix what matters and prove it, across applications, APIs, cloud, networks, identities and AI.', ctas: [btn('/demo/', 'Get a Demo'), btn('/pricing/', 'See plans', 'secondary', '')], visual: dashboardMock() })}
+  const body = `${pageHero({ crumbs: [['/', 'Home'], ['/platform/', 'Platform']], kicker: 'The platform', title: 'One platform for your <span class="grad">entire security posture</span>', lead: 'Discover what you expose, test it safely, fix what matters and prove it, across applications, APIs, cloud, networks, identities and AI.', ctas: [btn('/pricing/', 'See plans and pricing'), btn('/login/', 'Login', 'secondary', '')], visual: dashboardMock() })}
 ${section(`<ul class="stats compact" data-reveal aria-label="Capabilities by status"><li><b data-count="${counts.available}">${counts.available}</b><span>${badge('available')} capabilities available today</span></li><li><b>${counts.integration}</b><span>${badge('integration')} through integrations</span></li><li><b>${counts.planned}</b><span>${badge('planned')} on the roadmap</span></li></ul>${statusLegend()}`, { cls: 'tight' })}
 ${section(`${sectionHead({ kicker: 'Capabilities', title: 'Everything the platform covers', center: true, id: 'cap-h' })}${groups}
 <div class="group" data-reveal><h3 class="group-title">AI Security Center</h3>${grid([linkCard({ href: '/ai-security/', ic: 'sparkle', title: 'AI Security Center', text: 'AI that helps defend you, and security for the AI you build.', impact: 'Use AI safely and securely.' }, 0), linkCard({ href: '/ai-security/governance/', ic: 'layers', title: 'AI Governance', text: 'Inventory, risk register and approvals for AI systems.' }, 1), linkCard({ href: '/ai-security/red-teaming/', ic: 'alert', title: 'AI Red Teaming', text: 'Controlled, authorised attacks on your AI systems.' }, 2)], 3)}</div>`, { label: 'cap-h' })}
@@ -160,7 +161,7 @@ export function modulePage(m) {
   const visual = `<div class="module-art" aria-hidden="true"><span class="module-art-ico">${icon(m.icon)}</span><ul>${m.features.slice(0, 4).map(([t]) => `<li>${icon('check')}${esc(t)}</li>`).join('')}</ul></div>`;
   const extras = m.clouds ? `<div class="pill-row" data-reveal><p class="eco-label">Supported clouds</p>${tiles(m.clouds, 'tiles-strong')}</div>` : m.frameworks ? `<div class="pill-row" data-reveal><p class="eco-label">Frameworks we map to</p>${tiles(m.frameworks, 'tiles-strong')}</div>` : '';
   const faqItems = [...m.faq];
-  const body = `${pageHero({ crumbs: [['/', 'Home'], ['/platform/', 'Platform'], [`/platform/${m.slug}/`, m.title]], kicker: m.title, title: esc(m.headline), lead: m.lead, ctas: [btn('/consultation/', 'Talk to a Security Expert'), btn('/demo/', 'Get a Demo', 'secondary', '')], visual })}
+  const body = `${pageHero({ crumbs: [['/', 'Home'], ['/platform/', 'Platform'], [`/platform/${m.slug}/`, m.title]], kicker: m.title, title: esc(m.headline), lead: m.lead, ctas: [btn('/consultation/', 'Book a Consultation'), btn('/pricing/', 'See plans', 'secondary', '')], visual })}
 ${section(`${sectionHead({ kicker: 'The problem', title: 'Why this matters', id: 'pr-h' })}${grid(m.problems.map((p, i) => `<article class="card challenge" data-reveal style="--i:${i}"><span class="card-ico warn">${icon('alert')}</span><p>${esc(p)}</p></article>`), 3)}`, { label: 'pr-h', cls: 'tint' })}
 ${section(`${sectionHead({ kicker: 'The solution', title: 'How we help', lead: m.oneLine, id: 'hh-h' })}${extras}${statusLegend()}${grid(m.features.map((f, i) => featureCard(f, f[2] === 'planned' ? 'clock' : f[2] === 'integration' ? 'link' : 'check', i)), 3)}`, { label: 'hh-h' })}
 ${ex ? section(`<div class="split">${sectionHead({ kicker: 'Explained simply', title: 'What a finding looks like', lead: 'Every issue is explained for business owners first. Engineers open the technical details.', id: 'ex-h' })}${finding(ex)}</div>`, { label: 'ex-h', cls: 'tint' }) : ''}

@@ -2,7 +2,7 @@
 
 A new, independent, customer-friendly public website for the cybersecurity platform and services. It lives entirely in this folder and does not touch the existing portal (`app/`, `frontend/`).
 
-- **What it is:** 65 static pages: home, platform overview and 15 capability pages, AI Security Center with governance and red-teaming pages, solutions, 17 service pages, 9 industry pages, resources, blog with 3 guides, case studies, sample report, trust, pricing (INR/USD), contact, demo, consultation, privacy, terms, cookie preferences and 404.
+- **What it is:** 65 static pages: home, platform overview and 15 capability pages, AI Security Center with governance and red-teaming pages, solutions, 17 service pages, 9 industry pages, resources, blog with 3 guides, case studies, sample report, trust, pricing (INR/USD), contact, login, consultation, privacy, terms, cookie preferences and 404.
 - **How it is built:** a dependency-free Node build (`build.mjs`) renders typed content in `src/data/` through templates in `src/templates/` to plain HTML in `dist/`. One stylesheet (`src/styles/main.css`) and one script (`src/scripts/main.js`).
 - **Light and dark:** light by default, toggle in the header, saved per browser, no flash on load.
 - **Honest by design:** every capability is labelled Available, Integration or Planned to match the code; no invented customers, testimonials, statistics or certifications.

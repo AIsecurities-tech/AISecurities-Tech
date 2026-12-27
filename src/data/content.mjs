@@ -170,7 +170,7 @@ export const HOME_FAQ = [
   ['Is it automated or done by people?', 'Both. Automated scanning gives breadth; our analysts verify findings and test manually for depth.'],
   ['How does AI fit in?', 'AI helps explain, prioritise and draft fixes, and we test your own AI systems. A person approves every AI result.'],
   ['Where is our data stored?', 'In the region you choose, kept separate from every other client.'],
-  ['How do we get started?', 'Book a consultation or a demo. We agree your scope, you sign it, and testing starts.'],
+  ['How do we get started?', 'Choose a plan, or book a consultation if you are not sure which one fits. We agree your scope, you sign it, and testing starts.'],
 ];
 
 /** Pricing (owner-set): INR prices, USD equivalents, annual = monthly equivalent billed yearly. */

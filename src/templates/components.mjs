@@ -1,3 +1,4 @@
+import { PLANS } from '../data/content.mjs';
 import { STATUS } from '../data/site.mjs';
 import { esc } from './layout.mjs';
 import { icon } from './icons.mjs';
@@ -68,7 +69,7 @@ export function finding(ex) {
 
 export const faq = (items, title = 'Frequently asked questions') => !items?.length ? '' : section(`${sectionHead({ kicker: 'FAQ', title: esc(title), center: true, id: 'faq-h' })}<div class="faq">${items.map(([q, a], i) => `<details class="faq-item" data-reveal style="--i:${i % 6}"><summary>${esc(q)}<span class="faq-sign" aria-hidden="true"></span></summary><div class="faq-body"><p>${esc(a)}</p></div></details>`).join('')}</div>`, { label: 'faq-h' });
 
-export const ctaBand = ({ title = 'Make your cybersecurity simple, visible and manageable.', text = 'Talk to a security expert about your applications, cloud, networks and AI. We will show you where to start.', primary = ['/consultation/', 'Book a Security Consultation'], secondary = ['/demo/', 'Get a Demo'] } = {}) => `<section class="section cta-section"><div class="container"><div class="cta-band" data-reveal>
+export const ctaBand = ({ title = 'Make your cybersecurity simple, visible and manageable.', text = 'Plans from ₹1,999 a month, in INR or USD. Every test runs inside a scope you sign, and every finding is reviewed by an analyst.', primary = ['/pricing/', 'See plans and pricing'], secondary = ['/login/', 'Login to the portal'] } = {}) => `<section class="section cta-section"><div class="container"><div class="cta-band" data-reveal>
   <div class="cta-glow" aria-hidden="true"></div>
   <h2>${esc(title)}</h2><p>${esc(text)}</p>
   <div class="actions">${btn(primary[0], primary[1], 'light')}${btn(secondary[0], secondary[1], 'outline-light', '')}</div>
@@ -137,3 +138,23 @@ export const steps = (items) => `<ol class="steps">${items.map(([a, b, c], i) =>
   const [ic, title, text] = c === undefined ? ['check', a, b] : [a, b, c];
   return `<li data-reveal style="--i:${i % 6}"><span class="step-num">${String(i + 1).padStart(2, '0')}</span><span class="step-ico">${icon(ic)}</span><h3>${esc(title)}</h3><p>${esc(text)}</p></li>`;
 }).join('')}</ol>`;
+
+/** The four plans with the INR/USD and monthly/annual switches. One per page (main.js drives it). */
+export function plansBlock({ level = 'h2' } = {}) {
+  const fmt = (n, c) => (c === 'INR' ? '₹' + n.toLocaleString('en-IN') : '$' + n);
+  const cards = PLANS.map((p, i) => `<article class="card plan${p.popular ? ' popular' : ''}" data-reveal style="--i:${i}" aria-labelledby="plan-${p.id}">
+    ${p.popular ? '<span class="plan-ribbon">Most popular</span>' : ''}
+    <${level} class="h3" id="plan-${p.id}">${esc(p.name)}</${level}><p class="muted">${esc(p.blurb)}</p>
+    <p class="price"><b data-price data-inr-m="${fmt(p.inr[0], 'INR')}" data-inr-y="${fmt(p.inr[1], 'INR')}" data-usd-m="${fmt(p.usd[0], 'USD')}" data-usd-y="${fmt(p.usd[1], 'USD')}">${fmt(p.inr[0], 'INR')}</b><span data-price-note>per month</span></p>
+    <a class="btn ${p.popular ? 'btn-primary' : 'btn-secondary'} btn-block" href="/contact/?plan=${p.id}">Choose ${esc(p.name)}<span class="sr-only"> plan</span></a>
+    ${checkList(p.features)}
+  </article>`).join('');
+  return `<div class="price-controls" data-pricing>
+    <div class="seg" role="group" aria-label="Currency"><button type="button" aria-pressed="true" data-currency="INR">₹ INR</button><button type="button" aria-pressed="false" data-currency="USD">$ USD</button></div>
+    <div class="seg" role="group" aria-label="Billing"><button type="button" aria-pressed="true" data-billing="m">Monthly</button><button type="button" aria-pressed="false" data-billing="y">Annual <em>save 20%</em></button></div>
+  </div>
+  <p class="muted small center" data-tax-note>Prices in Indian rupees, excluding GST.</p>
+  <p class="sr-only" role="status" aria-live="polite" data-price-status></p>
+  <div class="grid g4 plans">${cards}</div>
+  <ul class="plan-facts" aria-label="Plan terms"><li>${icon('check')}No free plan</li><li>${icon('check')}No free trial</li><li>${icon('check')}Billed in INR or USD</li><li>${icon('check')}Annual billing saves 20%</li></ul>`;
+}

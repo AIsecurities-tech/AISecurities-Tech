@@ -26,6 +26,7 @@ After editing content in `src/data/`, run `npm run check` and `npm run docs`.
 |---|---|---|
 | `SITE_URL` | empty | Final origin, e.g. `https://www.your-domain.com`. Adds canonical URLs and `og:url`, and is used in `sitemap.xml` and `robots.txt` (they use `https://www.example.com` until it is set) |
 | `FORM_ENDPOINT` | empty | URL that receives form submissions as JSON (`POST`, fields: type, name, email, company, phone, industry, service, message). Empty means forms show a "not connected yet" message with the contact email |
+| `PORTAL_URL` | empty | Origin of the customer portal, e.g. `https://portal.your-domain.com`. The `/login/` page sends people there: Google → `/auth/sso/google`, Microsoft → `/auth/sso/microsoft`, single sign-on → `/auth/sso?domain=…`, email → `/?email=…`, forgot password → `/auth/password/forgot`. Empty means the login page says the portal is not connected yet. The website never receives a password. The portal must provide these routes (human sign-in and SSO are plan items I-1 and I-31) |
 | `PORT` | 4300 | Local server port only |
 
 No secrets are needed or stored. Never put API keys in this site: everything in `dist/` is public.

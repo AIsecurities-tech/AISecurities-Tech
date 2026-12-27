@@ -3,9 +3,9 @@ import { ARTICLES, HOW_IT_WORKS, INDUSTRIES, PLANS, PRICING_FAQ, SOLUTIONS } fro
 import { EXAMPLES, MODULES } from '../data/modules.mjs';
 import { SERVICES, SERVICE_GROUPS, SHARED_FAQ, STEPS } from '../data/services.mjs';
 import { SITE } from '../data/site.mjs';
-import { badge, browserFrame, btn, chatMock, checkList, ctaBand, faq, featureCard, finding, grid, linkCard, pageHero, section, sectionHead, statusLegend, steps, tiles } from './components.mjs';
+import { badge, browserFrame, btn, chatMock, checkList, ctaBand, faq, featureCard, finding, grid, linkCard, pageHero, plansBlock, section, sectionHead, statusLegend, steps, tiles } from './components.mjs';
 import { icon } from './icons.mjs';
-import { esc } from './layout.mjs';
+import { esc, LOGO_PATHS } from './layout.mjs';
 import { leadForm } from './pages.mjs';
 
 const moduleBySlug = (s) => MODULES.find((m) => m.slug === s);
@@ -24,7 +24,7 @@ export function aiPage() {
   const providerRows = AI_PROVIDERS.map(([n, t, s]) => `<li class="provider" data-reveal><b>${esc(n)}</b><span>${esc(t)}</span>${badge(s)}</li>`).join('');
   const arch = [['AI Security Center', 'Assistant, analysis, assessments and dashboards in the portal'], ['AI gateway and router', 'One gateway for every provider: routing per task, fallback, limits and redaction'], ['Task processor', 'Versioned prompts and checked outputs for each security task'], ['Context and retrieval', 'Tenant-aware knowledge: only what the requesting person may see'], ['Approval and audit', 'A person approves every result; every AI request is recorded'], ['Findings, tickets and reports', 'Approved output joins the same list as every scanner']];
   const faqItems = [['Do you send our data to AI providers?', 'Only if your policy allows it. You can require private or self-hosted models, or switch AI off for your workspace.'], ['Can AI change our systems?', 'No. AI suggests; a person approves. Nothing is applied to production automatically.'], ['Do you test third-party AI services?', 'No. AI security testing covers only your own AI systems listed in your signed scope.'], ['What is available today?', 'AI finding summaries and fix drafts verified by an analyst, and connections to Claude, AWS Bedrock, Google Vertex AI, Azure AI Foundry and OpenAI-compatible providers. Everything marked Planned is on the roadmap.']];
-  const body = `${pageHero({ crumbs: [['/', 'Home'], ['/ai-security/', 'AI Security']], kicker: 'AI Security Center', title: 'AI that defends you. <span class="grad">Security for the AI you build.</span>', lead: 'AI is part of the platform, not bolted on. It helps engineers investigate and fix faster, and we assess your own LLM applications, AI APIs, models and agents. People approve every result.', ctas: [btn('/consultation/?service=ai-llm-security-assessment', 'Talk to an AI Security Expert'), btn('/services/ai-llm-security-assessment/', 'AI and LLM assessment', 'secondary', '')], visual: chatMock(AI_CHAT), cls: 'ai-hero' })}
+  const body = `${pageHero({ crumbs: [['/', 'Home'], ['/ai-security/', 'AI Security']], kicker: 'AI Security Center', title: 'AI that defends you. <span class="grad">Security for the AI you build.</span>', lead: 'AI is part of the platform, not bolted on. It helps engineers investigate and fix faster, and we assess your own LLM applications, AI APIs, models and agents. People approve every result.', ctas: [btn('/consultation/?service=ai-llm-security-assessment', 'Book an AI Security Consultation'), btn('/services/ai-llm-security-assessment/', 'AI and LLM assessment', 'secondary', '')], visual: chatMock(AI_CHAT), cls: 'ai-hero' })}
 ${section(`${sectionHead({ kicker: 'Two sides of AI security', title: 'Use AI to defend. Defend the AI you use.', center: true, id: 'pl-h' })}
 <div class="grid g2">${pillars.map(([ic, t, x, secs], i) => `<article class="card pillar" data-reveal style="--i:${i}"><span class="pillar-ico">${icon(ic)}</span><h3>${esc(t)}</h3><p>${esc(x)}</p><ul class="pillar-links">${secs.map((s) => `<li><a href="#${s.id}">${icon('arrow')}${esc(s.title)}</a></li>`).join('')}</ul></article>`).join('')}</div>${statusLegend()}`, { label: 'pl-h', cls: 'tint' })}
 ${AI_SECTIONS.map(aiBlock).join('')}
@@ -40,7 +40,7 @@ ${ctaBand({ title: 'Secure your AI, and let AI help secure you.', primary: ['/co
 export function aiSubPage(key) {
   const p = AI_PAGES[key];
   const service = key === 'redTeaming' ? 'ai-red-teaming' : 'ai-llm-security-assessment';
-  const body = `${pageHero({ crumbs: [['/', 'Home'], ['/ai-security/', 'AI Security'], [`/${p.slug}/`, p.title]], kicker: p.title, title: esc(p.headline), lead: p.lead, ctas: [btn(`/consultation/?service=${service}`, 'Talk to an AI Security Expert'), btn('/ai-security/', 'AI Security Center', 'secondary', '')], visual: `<div class="module-art" aria-hidden="true"><span class="module-art-ico">${icon(p.icon)}</span><ul>${p.benefits.map((b) => `<li>${icon('check')}${esc(b)}</li>`).join('')}</ul></div>` })}
+  const body = `${pageHero({ crumbs: [['/', 'Home'], ['/ai-security/', 'AI Security'], [`/${p.slug}/`, p.title]], kicker: p.title, title: esc(p.headline), lead: p.lead, ctas: [btn(`/consultation/?service=${service}`, 'Book an AI Security Consultation'), btn('/ai-security/', 'AI Security Center', 'secondary', '')], visual: `<div class="module-art" aria-hidden="true"><span class="module-art-ico">${icon(p.icon)}</span><ul>${p.benefits.map((b) => `<li>${icon('check')}${esc(b)}</li>`).join('')}</ul></div>` })}
 ${section(`${sectionHead({ kicker: 'The problem', title: 'Why this matters', id: 'pr-h' })}${grid(p.problems.map((x, i) => `<article class="card challenge" data-reveal style="--i:${i}"><span class="card-ico warn">${icon('alert')}</span><p>${esc(x)}</p></article>`), 3)}${statusLegend()}`, { label: 'pr-h', cls: 'tint' })}
 ${p.sections.map((id) => aiBlock(aiSection(id))).join('')}
 ${key === 'governance' ? section(`<div class="pill-row center" data-reveal><p class="eco-label">Frameworks</p>${tiles(AI_FRAMEWORKS, 'tiles-strong')}</div>`, { cls: 'tight' }) : section(`${sectionHead({ kicker: 'How it works', title: 'Authorised, controlled and documented', center: true, id: 'hw-h' })}${steps([['Agree goals and limits', 'Which AI systems, which attacks, and the stop conditions.'], ['Sign the scope', 'Only your own AI endpoints, listed and signed.'], ['Controlled testing', 'Controlled test data in an isolated setup.'], ['Report and fix', 'Findings mapped to OWASP and MITRE ATLAS, with fixes.'], ['Regression', 'Safeguards re-tested on each release.']])}`, { label: 'hw-h' })}
@@ -86,7 +86,7 @@ export function industryPage(d) {
     if (kind === 'ai') return linkCard({ href: '/ai-security/', ic: 'sparkle', title: 'AI Security Center', text: 'AI-powered security and security for your AI systems.' }, i);
     const m = moduleBySlug(slug); return linkCard({ href: `/platform/${m.slug}/`, ic: m.icon, title: m.title, text: m.oneLine, impact: m.impact }, i);
   });
-  const body = `${pageHero({ crumbs: [['/', 'Home'], ['/industries/', 'Industries'], [`/industries/${d.slug}/`, d.title]], kicker: 'Industry solution', title: esc(d.title), lead: d.lead, ctas: [btn('/consultation/', 'Talk to a Security Expert')], visual: `<div class="module-art" aria-hidden="true"><span class="module-art-ico">${icon(d.icon)}</span><ul>${d.challenges.map((c) => `<li>${icon('alert')}${esc(c)}</li>`).join('')}</ul></div>` })}
+  const body = `${pageHero({ crumbs: [['/', 'Home'], ['/industries/', 'Industries'], [`/industries/${d.slug}/`, d.title]], kicker: 'Industry solution', title: esc(d.title), lead: d.lead, ctas: [btn('/consultation/', 'Book a Consultation')], visual: `<div class="module-art" aria-hidden="true"><span class="module-art-ico">${icon(d.icon)}</span><ul>${d.challenges.map((c) => `<li>${icon('alert')}${esc(c)}</li>`).join('')}</ul></div>` })}
 ${section(`${sectionHead({ kicker: 'Your challenges', title: 'What we hear most often', id: 'ch-h' })}${grid(d.challenges.map((c, i) => `<article class="card challenge" data-reveal style="--i:${i}"><span class="card-ico warn">${icon('alert')}</span><p>${esc(c)}</p></article>`), 3)}`, { label: 'ch-h', cls: 'tint' })}
 ${section(`${sectionHead({ kicker: 'How we help', title: 'Where to start', id: 'hh-h' })}${grid(help, 4)}`, { label: 'hh-h' })}
 ${section(`<div class="pill-row center" data-reveal><p class="eco-label">Frameworks we can map your results to</p>${tiles(d.frameworks, 'tiles-strong')}<p class="muted small">Mapping provides evidence for your audits. It is not a certification or a guarantee of compliance.</p></div>`, { cls: 'tint' })}
@@ -140,7 +140,7 @@ ${section(`<div class="empty card" data-reveal><span class="card-ico">${icon('br
 }
 
 export function sampleReportPage() {
-  const body = `${pageHero({ crumbs: [['/', 'Home'], ['/resources/', 'Resources'], ['/sample-report/', 'Sample report']], kicker: 'Sample report', title: 'Security results <span class="grad">anyone can understand</span>', lead: 'Every finding answers six questions in plain language. Engineers open the technical details. All names and data below are fictional.', ctas: [btn('/demo/', 'Get a Demo')] })}
+  const body = `${pageHero({ crumbs: [['/', 'Home'], ['/resources/', 'Resources'], ['/sample-report/', 'Sample report']], kicker: 'Sample report', title: 'Security results <span class="grad">anyone can understand</span>', lead: 'Every finding answers six questions in plain language. Engineers open the technical details. All names and data below are fictional.', ctas: [btn('/pricing/', 'See plans and pricing')] })}
 ${section(`<div class="report-summary card" data-reveal><div><p class="eyebrow">Executive summary · Example Retail</p><h2 class="h3">Security score 72, up 14 points</h2><p>Three issues make up most of the current risk. Two were fixed and verified this month.</p></div><ul class="stats compact"><li><b>45</b><span>open issues</span></li><li><b>8</b><span>critical and high</span></li><li><b>86%</b><span>fixed on time</span></li></ul></div>`)}
 ${section(`<div class="stack">${['sqli', 'bola', 'bucket', 'exposedConfig'].map((k) => finding(EXAMPLES[k])).join('')}</div>`, { cls: 'tint' })}
 ${ctaBand({ title: 'Want a report like this for your business?' })}`;
@@ -170,24 +170,8 @@ ${ctaBand()}`;
 }
 
 export function pricingPage() {
-  const fmt = (n, c) => (c === 'INR' ? '₹' + n.toLocaleString('en-IN') : '$' + n);
-  const cards = PLANS.map((p, i) => `<article class="card plan${p.popular ? ' popular' : ''}" data-reveal style="--i:${i}" aria-labelledby="plan-${p.id}">
-    ${p.popular ? '<span class="plan-ribbon">Most popular</span>' : ''}
-    <h2 class="h3" id="plan-${p.id}">${esc(p.name)}</h2><p class="muted">${esc(p.blurb)}</p>
-    <p class="price"><b data-price data-inr-m="${fmt(p.inr[0], 'INR')}" data-inr-y="${fmt(p.inr[1], 'INR')}" data-usd-m="${fmt(p.usd[0], 'USD')}" data-usd-y="${fmt(p.usd[1], 'USD')}">${fmt(p.inr[0], 'INR')}</b><span data-price-note>per month</span></p>
-    <a class="btn ${p.popular ? 'btn-primary' : 'btn-secondary'} btn-block" href="/contact/?plan=${p.id}">Choose ${esc(p.name)}<span class="sr-only"> plan</span></a>
-    ${checkList(p.features)}
-  </article>`).join('');
   const body = `${pageHero({ crumbs: [['/', 'Home'], ['/pricing/', 'Pricing']], kicker: 'Pricing', title: 'Simple plans. <span class="grad">No surprise invoices.</span>', lead: 'Every plan includes ownership proof, signed scopes, the emergency stop and findings reviewed by an analyst. No free plan and no free trial.' })}
-<section class="section tight"><div class="container">
-  <div class="price-controls" data-pricing>
-    <div class="seg" role="group" aria-label="Currency"><button type="button" aria-pressed="true" data-currency="INR">₹ INR</button><button type="button" aria-pressed="false" data-currency="USD">$ USD</button></div>
-    <div class="seg" role="group" aria-label="Billing"><button type="button" aria-pressed="true" data-billing="m">Monthly</button><button type="button" aria-pressed="false" data-billing="y">Annual <em>save 20%</em></button></div>
-  </div>
-  <p class="muted small center" data-tax-note>Prices in Indian rupees, excluding GST.</p>
-  <p class="sr-only" role="status" aria-live="polite" data-price-status></p>
-  <div class="grid g4 plans">${cards}</div>
-</div></section>
+<section class="section tight"><div class="container">${plansBlock()}</div></section>
 ${faq(PRICING_FAQ)}
 ${ctaBand({ primary: ['/contact/', 'Talk to Sales'] })}`;
   return { path: '/pricing/', title: 'Pricing', description: 'Four cybersecurity plans from ₹1,999 to ₹11,999 a month, shown in INR or USD, with monthly or annual billing.', body, faq: PRICING_FAQ };
@@ -219,7 +203,7 @@ export function aboutPage() {
   ];
   const promises = ['We never test anything you have not proved you own', 'We never test outside the scope and window you sign', 'We never use destructive tests or exposed credentials', 'We never show you an unreviewed finding', 'We never use your data to train AI models', 'We never claim a certification we do not hold'];
   const facts = [[5, 'cloud platforms supported'], [MODULES.length, 'platform capability areas'], [SERVICES.length, 'security services'], [6, 'access roles, checked on every request']];
-  const body = `${pageHero({ crumbs: [['/', 'Home'], ['/about/', 'About us']], kicker: 'About us', title: 'We make enterprise cybersecurity <span class="grad">simple, visible and manageable</span>', lead: `${SITE.brand} combines one unified platform with expert security engineers, so businesses of every size can see their risks, fix what matters and prove it.`, ctas: [btn('/consultation/', 'Talk to a Security Expert'), btn('/platform/', 'Explore the platform', 'secondary', '')], visual, cls: 'about-hero' })}
+  const body = `${pageHero({ crumbs: [['/', 'Home'], ['/about/', 'About us']], kicker: 'About us', title: 'We make enterprise cybersecurity <span class="grad">simple, visible and manageable</span>', lead: `${SITE.brand} combines one unified platform with expert security engineers, so businesses of every size can see their risks, fix what matters and prove it.`, ctas: [btn('/consultation/', 'Book a Consultation'), btn('/platform/', 'Explore the platform', 'secondary', '')], visual, cls: 'about-hero' })}
 ${section(`<div class="split about-story"><div>${sectionHead({ kicker: 'Our story', title: 'Security tools were never the problem. Clarity was.', id: 'st-h' })}<div class="prose" data-reveal><p>Most businesses already pay for scanners, consultants and dashboards. Yet when leadership asks whether the company is secure, nobody can give a clear answer.</p><p>Scanners produce thousands of alerts. Annual pentests are out of date a month later. Evidence for auditors is scattered across email and spreadsheets.</p><p>We built ${esc(SITE.brand)} to close that gap: one platform that sees everything you expose, engineers who test it safely, and plain-language results that turn into verified fixes.</p></div></div>
 <blockquote class="about-quote" data-reveal><span class="aq-mark" aria-hidden="true">“</span><p>Security is not a scan. It is the whole journey from discovering a risk to proving it is fixed.</p><footer>Our guiding principle</footer></blockquote></div>`, { label: 'st-h' })}
 ${section(`${sectionHead({ kicker: 'What we do', title: 'One company, three ways to protect you', center: true, id: 'wd-h' })}<div class="grid g3">${pillars.map(([ic, t, x, links], i) => `<article class="card pillar" data-reveal style="--i:${i}"><span class="pillar-ico">${icon(ic)}</span><h3>${esc(t)}</h3><p>${esc(x)}</p><div class="link-row">${links.map(([h, l]) => `<a class="text-link" href="${h}">${esc(l)} ${icon('arrow')}</a>`).join('')}</div></article>`).join('')}</div>
@@ -248,7 +232,6 @@ const formPage = (path, title, description, heroTitle, lead, type) => ({ path, t
 <section class="section"><div class="container form-layout">${leadForm(type)}${contactAside()}</div></section>` });
 
 export const contactPage = () => formPage('/contact/', 'Contact', 'Contact the sales team about plans, pricing, partnerships or references.', 'Talk to <span class="grad">our team</span>', 'Questions about plans, pricing or partnerships. We reply within one business day.', 'sales');
-export const demoPage = () => formPage('/demo/', 'Request a demo', 'Request a demo of the unified cybersecurity platform with a security engineer.', 'See the platform <span class="grad">in action</span>', 'A security engineer walks you through the platform using examples close to your business.', 'demo');
 export const consultationPage = () => formPage('/consultation/', 'Security consultation', 'Book a consultation with a security expert about your applications, cloud, networks or AI.', 'Talk to a <span class="grad">security expert</span>', 'Tell us what you need to protect, or which service you are interested in.', 'consultation');
 
 /* ---------- Legal ---------- */
@@ -283,4 +266,53 @@ export function cookiesPage() {
 export function notFoundPage() {
   const body = `${pageHero({ kicker: 'Page not found', title: 'We could not find <span class="grad">that page</span>', lead: 'It may have moved. These links will get you back on track.', ctas: [btn('/', 'Go to the home page'), btn('/platform/', 'Explore the platform', 'secondary', '')] })}`;
   return { path: '/404.html', title: 'Page not found', description: 'The page you were looking for could not be found.', body, noindex: true, file: '404.html' };
+}
+
+/* ---------- Login ---------- */
+const GOOGLE_G = '<svg class="sso-logo" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.4h6.5a5.6 5.6 0 0 1-2.4 3.6v3h3.9c2.3-2.1 3.5-5.2 3.5-8.7z"/><path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-2.9l-3.9-3c-1.1.7-2.5 1.2-4.1 1.2-3.1 0-5.8-2.1-6.7-5H1.3v3.1A12 12 0 0 0 12 24z"/><path fill="#FBBC05" d="M5.3 14.3a7.2 7.2 0 0 1 0-4.6V6.6H1.3a12 12 0 0 0 0 10.8z"/><path fill="#EA4335" d="M12 4.8c1.8 0 3.4.6 4.6 1.8l3.4-3.4A12 12 0 0 0 1.3 6.6l4 3.1c.9-2.9 3.6-4.9 6.7-4.9z"/></svg>';
+const MS_LOGO = '<svg class="sso-logo" viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="1" width="10.5" height="10.5" fill="#F25022"/><rect x="12.5" y="1" width="10.5" height="10.5" fill="#7FBA00"/><rect x="1" y="12.5" width="10.5" height="10.5" fill="#00A4EF"/><rect x="12.5" y="12.5" width="10.5" height="10.5" fill="#FFB900"/></svg>';
+
+export function loginPage() {
+  const perks = [['layers', 'One view of every risk', 'Applications, APIs, cloud, networks and AI in one dashboard.'], ['shieldCheck', 'Findings you can trust', 'Every issue reviewed by an analyst before you see it.'], ['refresh', 'Fix and prove it', 'Owners, deadlines and one-click retests.']];
+  const body = `<section class="login" aria-labelledby="login-h">
+  <div class="hero-bg" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="container login-grid">
+    <aside class="login-brand" data-reveal>
+      <span class="login-mark" aria-hidden="true"><svg viewBox="0 0 24 24">${LOGO_PATHS}</svg></span>
+      <p class="eyebrow">Customer portal</p>
+      <h2>Your security, <span class="grad">in one place.</span></h2>
+      <ul class="login-perks">${perks.map(([ic, t, x], i) => `<li style="--k:${i}"><span class="card-ico">${icon(ic)}</span><span><b>${esc(t)}</b><small>${esc(x)}</small></span></li>`).join('')}</ul>
+      <div class="login-chips" aria-hidden="true"><span>${icon('alert')}Risk found · Public storage bucket</span><span>${icon('shieldCheck')}Fixed and verified · Retest passed</span></div>
+    </aside>
+    <div class="login-card card" data-reveal style="--i:1">
+      <h1 id="login-h">Sign in to ${esc(SITE.brand)}</h1>
+      <p class="muted">Welcome back. Choose how your organisation signs in.</p>
+      <div class="sso-list" role="group" aria-label="Sign-in options">
+        <button type="button" class="sso-btn" data-sso="google">${GOOGLE_G}<span>Continue with Google</span></button>
+        <button type="button" class="sso-btn" data-sso="microsoft">${MS_LOGO}<span>Continue with Microsoft</span></button>
+        <button type="button" class="sso-btn" data-sso-toggle aria-expanded="false" aria-controls="sso-org">${icon('key', 'sso-logo')}<span>Continue with single sign-on</span>${icon('chevron', 'chev')}</button>
+      </div>
+      <form class="sso-org" id="sso-org" data-sso-form novalidate hidden>
+        <label for="sso-domain">Work email or company domain</label>
+        <div class="login-row"><input id="sso-domain" name="domain" autocomplete="email" placeholder="you@company.com" required aria-describedby="sso-domain-err sso-help"><button class="btn btn-primary" type="submit">Continue</button></div>
+        <p class="field-err" id="sso-domain-err"></p>
+        <p class="hint" id="sso-help">Okta, Microsoft Entra ID, OneLogin, JumpCloud or any SAML 2.0 or OpenID Connect provider your administrator has set up.</p>
+      </form>
+      <div class="login-or"><span>or sign in with email</span></div>
+      <form class="login-email" data-login-form novalidate>
+        <label for="login-email">Work email</label>
+        <input id="login-email" name="email" type="email" autocomplete="username" placeholder="you@company.com" required aria-describedby="login-email-err login-next">
+        <p class="field-err" id="login-email-err"></p>
+        <button class="btn btn-primary btn-block" type="submit">Continue${icon('arrow', 'btn-ico')}</button>
+        <p class="hint" id="login-next">Next, you enter your password and verification code on the secure portal. This website never sees your password.</p>
+      </form>
+      <p class="form-status" role="status" aria-live="polite" data-login-status></p>
+      <div class="login-links"><button type="button" class="link-btn" data-forgot>Forgot your password?</button><a href="/trust/">How we protect your account</a></div>
+      <p class="login-tip">${icon('lock')}<span>We never ask for your password or verification code by email, chat or phone.</span></p>
+      <p class="login-new">New to ${esc(SITE.brand)}? <a href="/pricing/">See plans and pricing</a></p>
+      <noscript><p class="form-status info">Sign-in needs JavaScript. Please turn it on, or open the portal link from your onboarding email.</p></noscript>
+    </div>
+  </div>
+</section>`;
+  return { path: '/login/', title: 'Login', description: `Sign in to the ${SITE.brand} customer portal with Google, Microsoft, single sign-on (SAML or OIDC) or your work email.`, body };
 }

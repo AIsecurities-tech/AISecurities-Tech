@@ -575,6 +575,66 @@ main:focus { outline: none; }
 .promises .icon { width: 22px; height: 22px; color: var(--good); }
 .about-note { margin-top: 28px; }
 
+/* ---------- Header login button and plan facts ---------- */
+.btn-login { min-height: 42px; padding: 0 18px; }
+.btn-ico-l { width: 16px; height: 16px; }
+.plan-facts { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 22px; margin: 28px 0 0; padding: 0; list-style: none; font-size: 14.5px; font-weight: 600; color: var(--text); }
+.plan-facts li { display: inline-flex; align-items: center; gap: 8px; }
+.plan-facts .icon { width: 18px; height: 18px; padding: 3px; border-radius: 50%; color: var(--good); background: var(--good-soft); stroke-width: 2.6; }
+
+/* ---------- Login ---------- */
+.login { position: relative; isolation: isolate; overflow: hidden; padding: 64px 0 96px; }
+.login-grid { display: grid; grid-template-columns: 1fr 480px; gap: 64px; align-items: center; }
+.login-brand { display: grid; gap: 18px; justify-items: start; }
+.login-brand h2 { font-size: clamp(32px, 3.6vw, 46px); }
+.login-mark { display: grid; place-items: center; width: 72px; height: 72px; border-radius: 22px; background: linear-gradient(135deg, #1f5eff 0%, #0891b2 55%, #6d4aff 100%); box-shadow: 0 20px 40px -16px var(--accent-line); animation: float 6s ease-in-out infinite; }
+.login-mark svg { width: 44px; height: 44px; fill: none; stroke: #fff; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.login-mark .lm-links { stroke-width: 1.1; opacity: .75; }
+.login-mark .lm-node, .login-mark .lm-core { fill: #fff; stroke: none; }
+.login-mark .lm-core { fill: #a5f3fc; }
+.login-perks { display: grid; gap: 12px; width: 100%; max-width: 520px; margin: 8px 0 0; padding: 0; list-style: none; }
+.login-perks li { display: flex; gap: 14px; align-items: center; padding: 14px 16px; border-radius: 16px; background: var(--surface); border: 1px solid var(--border); animation: rise .6s var(--ease) both; animation-delay: calc(var(--k, 0) * 140ms + 150ms); transition: transform .2s var(--ease), border-color .2s; }
+.login-perks li:hover { transform: translateX(5px); border-color: var(--accent-line); }
+.login-perks b { display: block; }
+.login-perks small { display: block; color: var(--text-2); font-size: 14px; }
+.login-chips { display: flex; flex-wrap: wrap; gap: 10px; }
+.login-chips span { display: inline-flex; align-items: center; gap: 8px; padding: 8px 12px; border-radius: 99px; background: var(--surface); border: 1px solid var(--border); box-shadow: var(--shadow-sm); font-size: 13px; color: var(--text-2); animation: float 7s ease-in-out infinite; }
+.login-chips span:nth-child(2) { animation-delay: -3.5s; }
+.login-chips span:first-child .icon { color: var(--bad); width: 16px; height: 16px; }
+.login-chips span:last-child .icon { color: var(--good); width: 16px; height: 16px; }
+.login-card { gap: 16px; padding: 36px; box-shadow: var(--shadow-lg); }
+.login-card:hover { transform: none; }
+.login-card h1 { font-size: 28px; letter-spacing: -.025em; }
+.sso-list { display: grid; gap: 10px; margin-top: 4px; }
+.sso-btn { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 50px; padding: 0 16px; border-radius: 12px; border: 1px solid var(--border-strong); background: var(--surface); color: var(--text); font: 650 15px var(--font); cursor: pointer; transition: border-color .2s, box-shadow .2s, transform .2s, background .2s; }
+.sso-btn:hover { border-color: var(--primary); box-shadow: var(--shadow); transform: translateY(-2px); }
+.sso-btn > span { flex: 1; text-align: left; }
+.sso-logo { width: 20px; height: 20px; flex: none; }
+.sso-btn .icon.sso-logo { color: var(--primary); }
+.sso-btn[aria-expanded="true"] { border-color: var(--primary); background: var(--accent-soft); }
+.sso-btn[aria-expanded="true"] .chev { transform: rotate(180deg); }
+.sso-org { display: grid; gap: 8px; padding: 16px; border-radius: 14px; background: var(--surface-2); border: 1px solid var(--border); animation: rise .3s var(--ease); }
+.sso-org[hidden] { display: none; }
+.sso-org label, .login-email label { font-size: 14px; font-weight: 650; }
+.login-row { display: flex; gap: 8px; }
+.login-row input { flex: 1; min-width: 0; }
+.sso-org input, .login-email input { width: 100%; min-height: 48px; padding: 10px 14px; border-radius: 11px; border: 1px solid var(--border-strong); background: var(--bg); color: var(--text); font: 15px var(--font); transition: border-color .2s, box-shadow .2s; }
+.sso-org input:focus, .login-email input:focus { outline: none; border-color: var(--primary); box-shadow: var(--ring); }
+.sso-org input[aria-invalid="true"], .login-email input[aria-invalid="true"] { border-color: var(--bad); }
+.hint { font-size: 13px; color: var(--text-3); }
+.login-or { display: flex; align-items: center; gap: 12px; font-size: 13px; color: var(--text-3); }
+.login-or::before, .login-or::after { content: ""; flex: 1; height: 1px; background: var(--border); }
+.login-email { display: grid; gap: 8px; }
+.login-email .btn { margin-top: 6px; }
+.login-links { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; font-size: 14px; }
+.link-btn { padding: 0; border: 0; background: none; color: var(--primary); font: 600 14px var(--font); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.link-btn:hover { color: var(--primary-hover); }
+.login-tip { display: flex; gap: 10px; align-items: flex-start; padding: 12px 14px; border-radius: 12px; background: var(--info-soft); font-size: 13.5px; color: var(--text); }
+.login-tip .icon { width: 18px; height: 18px; color: var(--info); margin-top: 1px; }
+.login-new { text-align: center; font-size: 14.5px; color: var(--text-2); }
+@media (max-width: 1000px) { .login-grid { grid-template-columns: 1fr; gap: 36px; } .login-card { max-width: 520px; width: 100%; justify-self: center; } .login-brand { order: 2; } }
+@media (max-width: 640px) { .login { padding: 32px 0 64px; } .login-card { padding: 24px; } .login-chips { display: none; } }
+
 /* ---------- Prose ---------- */
 .prose { display: grid; gap: 16px; font-size: 17px; color: var(--text-2); }
 .prose h2 { margin-top: 18px; font-size: 26px; color: var(--text); }

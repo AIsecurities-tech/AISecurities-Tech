@@ -33,6 +33,7 @@ export const NAV = [
   { label: 'Solutions', href: '/solutions/', menu: solutionsMenu },
   { label: 'Services', href: '/services/', menu: servicesMenu, wide: true },
   { label: 'AI Security', href: '/ai-security/' },
+  { label: 'Pricing', href: '/pricing/' },
   { label: 'Industries', href: '/industries/' },
   { label: 'Resources', href: '/resources/' },
   { label: 'About Us', href: '/about/' },
@@ -56,14 +57,13 @@ function header(path) {
     <nav class="main-nav" aria-label="Main"><ul class="nav-list">${items}</ul></nav>
     <div class="header-actions">
       <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark theme">${icon('moon', 'i-moon')}${icon('sun', 'i-sun')}</button>
-      <a class="btn btn-ghost hide-sm" href="/consultation/">Talk to a Security Expert</a>
-      <a class="btn btn-primary hide-xs" href="/demo/">Get a Demo</a>
+      <a class="btn btn-primary btn-login hide-xs" href="/login/">${icon('lock', 'btn-ico-l')}Login</a>
       <button class="icon-btn menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-controls="drawer" aria-label="Open menu">${icon('menu', 'i-open')}${icon('close', 'i-close')}</button>
     </div>
   </div>
   <div class="drawer" id="drawer" data-drawer>
     <nav class="drawer-nav" aria-label="Mobile">${drawer}</nav>
-    <div class="drawer-cta"><a class="btn btn-ghost" href="/consultation/">Talk to a Security Expert</a><a class="btn btn-primary" href="/demo/">Get a Demo</a></div>
+    <div class="drawer-cta"><a class="btn btn-secondary" href="/pricing/">See plans</a><a class="btn btn-primary" href="/login/">Login</a></div>
   </div>
 </header>`;
 }
@@ -76,7 +76,7 @@ function footer() {
     ['AI security', [['/ai-security/', 'AI Security Center'], ['/ai-security/governance/', 'AI Governance'], ['/ai-security/red-teaming/', 'AI Red Teaming'], ['/services/ai-llm-security-assessment/', 'AI and LLM assessment']]],
     ['Industries', [['/industries/', 'All industries'], ...INDUSTRIES.slice(0, 5).map((d) => [`/industries/${d.slug}/`, d.title])]],
     ['Resources', [['/resources/', 'Resources'], ['/blog/', 'Security blog'], ['/sample-report/', 'Sample report'], ['/case-studies/', 'Case studies'], ['/trust/', 'Trust and security']]],
-    ['Company', [['/about/', 'About us'], ['/contact/', 'Contact'], ['/demo/', 'Request a demo'], ['/consultation/', 'Security consultation']]],
+    ['Company', [['/about/', 'About us'], ['/contact/', 'Contact'], ['/pricing/', 'Plans and pricing'], ['/login/', 'Login'], ['/consultation/', 'Security consultation']]],
   ];
   const social = SITE.social.map((s) => s.href
     ? `<a class="social" href="${esc(s.href)}" rel="noopener" aria-label="${esc(s.label)}">${esc(s.short)}</a>`
@@ -112,7 +112,7 @@ export function layout(page, assets) {
   const title = page.path === '/' ? `${SITE.brand} · ${page.title}` : `${page.title} · ${SITE.brand}`;
   const ld = [{ '@context': 'https://schema.org', '@type': 'WebSite', name: SITE.brand, ...(SITE.url ? { url: SITE.url } : {}) }];
   if (page.faq?.length) ld.push({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: page.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) });
-  const config = { formEndpoint: SITE.formEndpoint, email: SITE.email };
+  const config = { formEndpoint: SITE.formEndpoint, email: SITE.email, portalUrl: SITE.portalUrl };
   return `<!doctype html>
 <html lang="en" data-theme="light">
 <head>

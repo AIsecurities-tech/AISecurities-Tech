@@ -25,7 +25,7 @@ export function allPages() {
     P.solutionsPage(), P.servicesIndex(), ...SERVICES.map(P.servicePage),
     P.industriesIndex(), ...INDUSTRIES.map(P.industryPage),
     P.resourcesPage(), P.blogIndex(), ...ARTICLES.map(P.articlePage), P.caseStudiesPage(), P.sampleReportPage(),
-    P.trustPage(), P.pricingPage(), P.contactPage(), P.demoPage(), P.consultationPage(),
+    P.trustPage(), P.pricingPage(), P.contactPage(), P.loginPage(), P.consultationPage(),
     P.privacyPage(), P.termsPage(), P.cookiesPage(), P.notFoundPage(),
   ];
 }

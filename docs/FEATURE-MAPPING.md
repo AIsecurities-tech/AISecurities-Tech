@@ -434,7 +434,8 @@ Website section: `/services/<slug>/`. Status says whether the service is offered
 | Plans and pricing (₹1,999 to ₹11,999, INR or USD, monthly or annual) | /pricing/ | Four plans with a currency and billing switch | Available |
 | Sample report and plain-language findings | /sample-report/ and every platform page | What is the issue, why it matters, what could happen, what to fix, priority, tracking, with technical details on request | Available |
 | Safety model: ownership proof, signed scope, emergency stop, two-person approval, audit log | /trust/, home "Why choose us", every service page | Authorised, scope-controlled testing | Available |
-| Demo, sales, consultation and service-inquiry forms | /demo/, /contact/, /consultation/, /consultation/?service=… | Client-side validation, honeypot, minimum time; sends only if FORM_ENDPOINT is set | Available (integration placeholder) |
+| Login with Google, Microsoft and single sign-on | /login/ | Sends people to the customer portal sign-in; no credentials are handled by the website | Website available; portal SSO planned (plan item I-31) |
+| Sales, consultation and service-inquiry forms | /contact/, /consultation/, /consultation/?service=… | Client-side validation, honeypot, minimum time; sends only if FORM_ENDPOINT is set | Available (integration placeholder) |
 | Public certificate verification (existing portal API) | /trust/ and reports text | Explained; the new site does not call the production backend | Not connected (needs approval) |
 
 ## Missing or unclear information

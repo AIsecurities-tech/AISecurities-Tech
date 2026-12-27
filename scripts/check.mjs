@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url';
 
 const DIST = fileURLToPath(new URL('../dist/', import.meta.url));
 const BANNED = [/free trial(?!\?)/i, /free demo/i, /\bcertified\b(?! or)/i, /guarantee(d)? (compliance|security)/i, /trusted by \d/i, /lorem ipsum/i];
-const ALLOW_BANNED = [/Is your company certified\?/i, /Will this make us certified\?/i, /Is there a free trial\?/i, /No free plan and no free trial/i, /No\. Every plan is a paid subscription/i];
+const ALLOW_BANNED = [/No free (plan|trial)/gi, /Is your company certified\?/i, /Will this make us certified\?/i, /Is there a free trial\?/i, /No free plan and no free trial/i, /No\. Every plan is a paid subscription/i];
 
 const files = [];
 (function walk(d) { for (const f of readdirSync(d)) { const p = join(d, f); if (statSync(p).isDirectory()) walk(p); else if (p.endsWith('.html')) files.push(p); } })(DIST);
