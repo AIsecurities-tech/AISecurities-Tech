@@ -11,7 +11,7 @@ import { ARTICLES, INDUSTRIES } from './src/data/content.mjs';
 import { MODULES } from './src/data/modules.mjs';
 import { SERVICES } from './src/data/services.mjs';
 import { SITE } from './src/data/site.mjs';
-import { layout } from './src/templates/layout.mjs';
+import { layout, LOGO_PATHS } from './src/templates/layout.mjs';
 import { home, modulePage, platformOverview } from './src/templates/pages.mjs';
 import * as P from './src/templates/pages2.mjs';
 
@@ -55,7 +55,7 @@ function ogImage(w = 1200, h = 630) {
   return Buffer.concat([Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]), chunk('IHDR', ihdr), chunk('IDAT', deflateSync(raw, { level: 9 })), chunk('IEND', Buffer.alloc(0))]);
 }
 
-const FAVICON = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><defs><linearGradient id="g" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#1f5eff"/><stop offset="1" stop-color="#06b6d4"/></linearGradient></defs><rect width="24" height="24" rx="6" fill="url(#g)"/><path d="M12 4.5 6.5 6.7v4.1c0 3.4 2.3 6.2 5.5 7 3.2-.8 5.5-3.6 5.5-7V6.7z" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/><path d="m9.5 11.5 1.8 1.8 3.2-3.6" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const FAVICON = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><defs><linearGradient id="g" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#1f5eff"/><stop offset=".55" stop-color="#0891b2"/><stop offset="1" stop-color="#6d4aff"/></linearGradient></defs><rect width="24" height="24" rx="6" fill="url(#g)"/><g transform="translate(2.4 2.4) scale(.8)" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${LOGO_PATHS.replace(/<circle /g, '<circle fill="#fff" ')}</g></svg>`;
 
 export function build() {
   rmSync(DIST, { recursive: true, force: true });

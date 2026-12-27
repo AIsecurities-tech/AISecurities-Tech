@@ -58,6 +58,45 @@ export const SOLUTIONS = [
   { slug: 'for-security-partners', title: 'For MSSPs and security partners', icon: 'building', text: 'Run many clients from one platform: isolated workspaces, roles, scopes and reports.', links: [['/platform/unified-security-management/', 'Unified Security Management'], ['/pricing/', 'Plans']] },
 ];
 
+/** Hero highlights: shown in random order, one every 3–4 seconds. Each is [headline, one line].
+ *  Only capabilities that are Available or work through an Integration today. */
+export const HERO_ROTATOR = [
+  ['Total Visibility.', 'See every risk across your apps, APIs, cloud and networks in one dashboard.'],
+  ['Prove Every Fix.', 'One-click retests confirm each fix and update your report.'],
+  ['Zero Guesswork.', 'Every finding is reviewed by an analyst before it reaches you.'],
+  ['Find It First.', 'Discover your subdomains and exposed services before attackers do.'],
+  ['Fix What Matters.', 'Risk ranked by CVSS, EPSS, CISA KEV and how important each asset is.'],
+  ['Safe by Design.', 'Nothing is tested until you prove ownership and sign the scope.'],
+  ['Five Clouds. One View.', 'Read-only checks across AWS, Azure, Google Cloud, Oracle and Alibaba.'],
+  ['Stop Email Spoofing.', 'SPF, DKIM, DMARC, BIMI and MTA-STS checked for every domain.'],
+  ['APIs Under Control.', 'Import OpenAPI, Swagger or Postman and test the OWASP API Top 10.'],
+  ['Web Apps, Tested Safely.', 'OWASP Top 10 testing with safe, non-destructive proof.'],
+  ['No Exposed Secrets.', 'Exposed .env, .git and backup files found, with redacted proof.'],
+  ['Audit-Ready Evidence.', 'Results mapped to ISO 27001, SOC 2, PCI DSS, GDPR and NIST CSF.'],
+  ['Certificates You Can Share.', 'A sealed certificate of testing anyone can verify by QR code.'],
+  ['Risk in Plain Language.', 'Every issue explained for leaders, with technical details for engineers.'],
+  ['An Emergency Stop.', 'Your emergency contact can halt all testing instantly.'],
+  ['Two-Person Approval.', 'Intrusive tests and reports need a second, senior approver.'],
+  ['Tamper-Evident Records.', 'A hash-chained log of who did what, and when.'],
+  ['Isolated Workspaces.', 'Every client’s data, users and reports kept strictly apart.'],
+  ['Your Data, Your Region.', 'Choose where each client’s data is stored.'],
+  ['Less Alert Noise.', 'The same issue from different scanners merged into one finding.'],
+  ['Deadlines That Stick.', 'Fix-by dates set by severity for every single issue.'],
+  ['Risks That Come Back.', 'Accepted risks return for review on their expiry date.'],
+  ['Encryption Done Right.', 'Expiring certificates, weak TLS protocols and ciphers flagged.'],
+  ['No Dangling DNS.', 'Subdomain takeover risks found before someone else claims them.'],
+  ['Pentests on Demand.', 'Order a VAPT, follow it live and retest in one click.'],
+  ['Reports for Every Reader.', 'Executive, technical, retest and compliance reports as PDF.'],
+  ['Cloud Without Changes.', 'A read-only role: we never change anything in your account.'],
+  ['Regulator-Ready.', 'Results mapped to DPDP, CERT-In, RBI and SEBI CSCRF.'],
+  ['One List for Every Tool.', 'Import SARIF, OWASP ZAP, Nuclei, Trivy and Gitleaks results.'],
+  ['AI With Human Approval.', 'AI-drafted summaries and fixes, verified by an analyst.'],
+  ['Bring Your AI Provider.', 'Works with Claude, AWS Bedrock, Vertex AI and OpenAI-compatible models.'],
+  ['One Score for the Board.', 'A security score and trend that leadership understands.'],
+  ['Retests Whenever You Ask.', 'Request assessments and retests straight from the portal.'],
+  ['Open Ports, Closed.', 'Exposed services and known CVEs found from the outside.'],
+];
+
 export const CHALLENGES = [
   ['eye', 'You cannot protect what you cannot see', 'Forgotten websites, open services and cloud settings pile up, and attackers find them first.'],
   ['bell', 'Too many alerts, not enough clarity', 'Security tools produce thousands of alerts. Your team needs to know which few matter.'],

@@ -33,7 +33,7 @@ Text colours were chosen for WCAG 2.2 AA contrast on their surfaces in both them
 - Base unit: 2px; common steps 8, 12, 16, 20, 24, 32, 48, 64, 96.
 - Section padding 96px (72px under 860px). Card padding 26px (22px on phones). Grid gap 20px.
 - Radius: `--r` 12px (inputs, small tiles), `--r-lg` 18px (cards), `--r-xl` 26px (frames, CTA band, large panels).
-- Container: `min(1240px, 100% - 32px)`, so phones keep a 16px gutter. Header container widens to 1360px.
+- Container: `min(1240px, 100% - 32px)`, so phones keep a 16px gutter. Header container widens to 1480px.
 
 ## Components
 
@@ -76,8 +76,8 @@ Cards (`translateY(-5px)`, shadow, gradient border), buttons (`translateY(-2px)`
 
 | Width | Change |
 |---|---|
-| ≥ 1360px | Full header navigation with dropdowns |
-| < 1360px | Menu button and slide-in drawer |
+| ≥ 1500px | Full header navigation with dropdowns |
+| < 1500px | Menu button and slide-in drawer |
 | < 1100px | Four-column grids become two; footer stacks |
 | < 1000px | Hero, split sections and forms become one column; three-column grids become two |
 | < 860px | Two-column grids become one; section padding 72px |

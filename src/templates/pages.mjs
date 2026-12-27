@@ -1,5 +1,5 @@
 import { AI_CHAT, AI_FRAMEWORKS, AI_GUARDRAILS, AI_PAGES, AI_PROVIDERS, AI_SECTIONS } from '../data/ai.mjs';
-import { ARTICLES, CHALLENGES, ECOSYSTEM, HOME_FAQ, HOW_IT_WORKS, INDUSTRIES, PLANS, PRICING_FAQ, PROTECT, SOLUTIONS, WHY } from '../data/content.mjs';
+import { ARTICLES, CHALLENGES, ECOSYSTEM, HERO_ROTATOR, HOME_FAQ, HOW_IT_WORKS, INDUSTRIES, PLANS, PRICING_FAQ, PROTECT, SOLUTIONS, WHY } from '../data/content.mjs';
 import { EXAMPLES, MODULES, MODULE_GROUPS } from '../data/modules.mjs';
 import { SERVICES, SERVICE_GROUPS, SHARED_FAQ, STEPS } from '../data/services.mjs';
 import { SITE, STATUS } from '../data/site.mjs';
@@ -59,9 +59,15 @@ export function home() {
   <div class="container hero-inner">
     <div class="hero-copy">
       <p class="eyebrow" data-reveal>Unified cybersecurity platform and services</p>
-      <h1 data-reveal>One Platform. Complete Cybersecurity. <span class="grad">Total Visibility.</span></h1>
+      <h1 data-reveal>One Platform. Complete Cybersecurity. <span class="sr-only">Total Visibility.</span><span class="rot" aria-hidden="true"><span class="rot-word grad" data-rot-word>${esc(HERO_ROTATOR[0][0])}</span></span></h1>
       <p class="lead" data-reveal>Protect your digital business with unified cybersecurity covering applications, cloud infrastructure, networks, identities, vulnerabilities and AI systems.</p>
-      <p class="lead small" data-reveal>Discover risks, prioritise threats, simplify compliance and strengthen your security posture in one place.</p>
+      <div class="rot-line" data-reveal data-rotator="${esc(JSON.stringify(HERO_ROTATOR))}">
+        <span class="rot-ico" aria-hidden="true">${icon('sparkle')}</span>
+        <p class="rot-text" data-rot-text>${esc(HERO_ROTATOR[0][1])}</p>
+        <span class="rot-count" aria-hidden="true" data-rot-count>01 / ${HERO_ROTATOR.length}</span>
+        <button class="rot-pause" type="button" data-rot-pause aria-pressed="false" aria-label="Pause the rotating highlights">${icon('pause', 'i-pause')}${icon('play', 'i-play')}</button>
+        <span class="rot-bar" aria-hidden="true" data-rot-bar></span>
+      </div>
       <div class="actions" data-reveal>${btn('/consultation/', 'Book a Security Consultation')}${btn('/platform/', 'Explore Our Platform', 'secondary', '')}</div>
       <ul class="hero-points" data-reveal><li>${icon('fingerprint')}We test only what you prove you own</li><li>${icon('pen')}You sign the scope</li><li>${icon('users')}People review every finding</li></ul>
     </div>

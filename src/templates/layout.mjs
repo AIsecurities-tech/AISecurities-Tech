@@ -6,8 +6,11 @@ import { icon } from './icons.mjs';
 
 export const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
-const brandMark = `<span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 4.5 6v5.5c0 4.6 3.1 8.4 7.5 9.5 4.4-1.1 7.5-4.9 7.5-9.5V6z"/><path d="M8.5 12.5h2l1.5-3 1.5 6 1.5-3h2"/></svg></span>`;
-export const brand = (cls = '') => `<a class="brand ${cls}" href="/">${brandMark}<span>${esc(SITE.brand)}</span></a>`;
+/** Logo: a shield holding a small AI network (three linked nodes around a core) for "AI security". */
+export const LOGO_PATHS = '<path class="lm-shield" d="M12 2.6 4.3 5.7v5.8c0 4.8 3.3 8.8 7.7 10 4.4-1.2 7.7-5.2 7.7-10V5.7z"/><path class="lm-links" d="M12 7.6 8.4 14.2h7.2zM12 7.6v4.4M8.4 14.2 12 12l3.6 2.2"/><circle class="lm-node n1" cx="12" cy="7.6" r="1.55"/><circle class="lm-node n2" cx="8.4" cy="14.2" r="1.55"/><circle class="lm-node n3" cx="15.6" cy="14.2" r="1.55"/><circle class="lm-core" cx="12" cy="12" r="1.2"/>';
+const brandMark = `<span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24">${LOGO_PATHS}</svg></span>`;
+const wordmark = () => { const [a, ...b] = SITE.brand.split('-'); return b.length ? `<span class="wordmark">${esc(a)}<em>-${esc(b.join('-'))}</em></span>` : `<span class="wordmark">${esc(a)}</span>`; };
+export const brand = (cls = '') => `<a class="brand ${cls}" href="/" aria-label="${esc(SITE.brand)} home">${brandMark}${wordmark()}</a>`;
 
 /* ---------- Navigation ---------- */
 const ddLink = (href, title, text, ic) => `<a class="dd-link" href="${href}">${ic ? `<span class="dd-ico">${icon(ic)}</span>` : ''}<span><b>${esc(title)}</b>${text ? `<small>${esc(text)}</small>` : ''}</span></a>`;

@@ -62,6 +62,8 @@ export const ICONS = {
   power: '<path d="M12 3v9"/><path d="M6.3 6.3a8 8 0 1 0 11.4 0"/>',
   clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
   message: '<path d="M4 5h16v11H9l-5 4z"/>',
+  pause: '<path d="M9 5v14M15 5v14"/>',
+  play: '<path d="M8 5v14l11-7z"/>',
 };
 
 export function icon(name, cls = '') {

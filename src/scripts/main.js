@@ -55,7 +55,7 @@
     if (menuBtn) { menuBtn.setAttribute('aria-expanded', String(open)); menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu'); }
   }
   if (menuBtn) menuBtn.addEventListener('click', function () { setMenu(!root.classList.contains('menu-open')); });
-  window.addEventListener('resize', function () { if (window.innerWidth >= 1360) setMenu(false); });
+  window.addEventListener('resize', function () { if (window.innerWidth >= 1500) setMenu(false); });
 
   document.addEventListener('keydown', function (e) {
     if (e.key !== 'Escape') return;
@@ -128,6 +128,55 @@
     var start = tabs.findIndex(function (t) { return t.getAttribute('aria-selected') === 'true'; });
     select(start < 0 ? 0 : start);
   });
+
+  /* Hero rotator: random order (every item once before any repeats), every 3–4 seconds.
+     Pauses on hover, keyboard focus, the pause button and hidden tabs; off under reduced motion. */
+  var rot = document.querySelector('[data-rotator]');
+  if (rot) (function () {
+    var items = JSON.parse(rot.getAttribute('data-rotator'));
+    var word = document.querySelector('[data-rot-word]'), text = rot.querySelector('[data-rot-text]');
+    var count = rot.querySelector('[data-rot-count]'), bar = rot.querySelector('[data-rot-bar]'), pauseBtn = rot.querySelector('[data-rot-pause]');
+    var hero = rot.closest('.hero-copy') || rot;
+    if (reduced || items.length < 2) { pauseBtn.hidden = true; return; }
+    var bag = [], current = 0, timer = 0, userPaused = false, hover = false, started = 0, remaining = 0;
+    function draw() {
+      for (var i = items.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = items[i]; items[i] = items[j]; items[j] = t; }
+      return items.map(function (_, i) { return i; }).filter(function (i) { return items[i][0] !== word.textContent; });
+    }
+    function show(i) {
+      current = i;
+      [word, text].forEach(function (el) { el.classList.add('out'); });
+      setTimeout(function () {
+        word.textContent = items[i][0]; text.textContent = items[i][1];
+        if (count) count.textContent = String(i + 1).padStart(2, '0') + ' / ' + items.length;
+        [word, text].forEach(function (el) { el.classList.remove('out'); el.classList.add('pre'); void el.offsetWidth; el.classList.remove('pre'); });
+      }, 380);
+    }
+    function schedule(ms) {
+      clearTimeout(timer);
+      remaining = ms; started = Date.now();
+      bar.style.setProperty('--dur', ms + 'ms'); bar.classList.remove('run'); void bar.offsetWidth; bar.classList.add('run');
+      timer = setTimeout(function () { if (!bag.length) bag = draw(); show(bag.shift()); schedule(3000 + Math.round(Math.random() * 1000)); }, ms);
+    }
+    function paused() { return userPaused || hover || document.hidden; }
+    function sync() {
+      if (paused()) { if (timer) { clearTimeout(timer); timer = 0; remaining = Math.max(400, remaining - (Date.now() - started)); } rot.classList.add('paused'); }
+      else if (!timer) { rot.classList.remove('paused'); schedule(remaining || 3500); }
+    }
+    hero.addEventListener('mouseenter', function () { hover = true; sync(); });
+    hero.addEventListener('mouseleave', function () { hover = false; sync(); });
+    hero.addEventListener('focusin', function (e) { if (e.target !== pauseBtn) { hover = true; sync(); } });
+    hero.addEventListener('focusout', function () { hover = false; sync(); });
+    document.addEventListener('visibilitychange', sync);
+    pauseBtn.addEventListener('click', function () {
+      userPaused = !userPaused;
+      pauseBtn.setAttribute('aria-pressed', String(userPaused));
+      pauseBtn.setAttribute('aria-label', userPaused ? 'Play the rotating highlights' : 'Pause the rotating highlights');
+      sync();
+    });
+    bag = draw();
+    schedule(3000 + Math.round(Math.random() * 1000));
+  })();
 
   /* Pricing: currency and billing switches. */
   var pricing = document.querySelector('[data-pricing]');
