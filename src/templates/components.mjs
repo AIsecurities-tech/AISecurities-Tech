@@ -24,7 +24,6 @@ export function pageHero({ crumbs, kicker, title, lead, ctas = [], visual = '', 
   <div class="hero-bg" aria-hidden="true"><i></i><i></i></div>
   <div class="container page-hero-inner${visual ? ' has-visual' : ''}">
     <div class="page-hero-copy">
-      ${crumbs ? breadcrumb(crumbs) : ''}
       ${kicker ? `<p class="eyebrow" data-reveal>${esc(kicker)}</p>` : ''}
       <h1 data-reveal>${title}</h1>
       ${lead ? `<p class="lead" data-reveal>${esc(lead)}</p>` : ''}
