@@ -118,7 +118,10 @@ export function cookiesPage() {
 }
 export function notFoundPage() {
   const body = `${pageHero({ kicker: 'Page not found', title: 'We could not find <span class="grad">that page</span>', lead: 'It may have moved. These links will get you back on track.', ctas: [btn('/', 'Go to the home page'), btn('/platform/', 'Explore the platform', 'secondary', '')] })}`;
-  return { path: '/404.html', title: 'Page not found', description: 'The page you were looking for could not be found.', body, noindex: true, file: '404.html' };
+  // The customer portal is a single-page app under /portal/. GitHub Pages serves this page for any
+  // unknown path, so portal deep links (for example /portal/app/cloud) are handed back to the portal.
+  const headScript = "(function(){var p=location.pathname;if(p.indexOf('/portal/')===0&&p.length>8){location.replace('/portal/?to='+encodeURIComponent(p.slice(8)+location.search+location.hash));}})();";
+  return { path: '/404.html', title: 'Page not found', description: 'The page you were looking for could not be found.', body, noindex: true, file: '404.html', headScript };
 }
 
 /* ---------- Login ---------- */

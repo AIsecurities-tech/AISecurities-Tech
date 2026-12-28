@@ -136,6 +136,7 @@ ${canonical ? `<meta property="og:url" content="${esc(canonical)}">` : ''}
 ${page.noindex ? '<meta name="robots" content="noindex">' : ''}
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <script>${THEME_BOOT}</script>
+${page.headScript ? `<script>${page.headScript}</script>` : ''}
 <link rel="stylesheet" href="${assets.css}">
 <script type="application/ld+json">${JSON.stringify(ld.length === 1 ? ld[0] : ld).replace(/</g, '\\u003c')}</script>
 <script>window.SITE_CONFIG=${JSON.stringify(config).replace(/</g, '\\u003c')};</script>
