@@ -61,11 +61,11 @@ function header(path) {
       <button class="icon-btn menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-controls="drawer" aria-label="Open menu">${icon('menu', 'i-open')}${icon('close', 'i-close')}</button>
     </div>
   </div>
+</header>
   <div class="drawer" id="drawer" data-drawer>
     <nav class="drawer-nav" aria-label="Mobile">${drawer}</nav>
     <div class="drawer-cta"><a class="btn btn-secondary" href="/pricing/">See plans</a><a class="btn btn-primary" href="/login/">Login</a></div>
-  </div>
-</header>`;
+  </div>`;
 }
 
 /* ---------- Footer ---------- */
