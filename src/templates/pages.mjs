@@ -143,31 +143,3 @@ ${ctaBand()}`;
 }
 
 /* ---------- Platform ---------- */
-export function platformOverview() {
-  const counts = countStatus(allFeatures);
-  const groups = MODULE_GROUPS.map((g) => `<div class="group" data-reveal><h3 class="group-title">${esc(g.title)}</h3>${grid(MODULES.filter((m) => m.group === g.id).map((m, i) => linkCard({ href: `/platform/${m.slug}/`, ic: m.icon, title: m.title, text: m.oneLine, impact: m.impact }, i)), 4)}</div>`).join('');
-  const body = `${pageHero({ crumbs: [['/', 'Home'], ['/platform/', 'Platform']], kicker: 'The platform', title: 'One platform for your <span class="grad">entire security posture</span>', lead: 'Discover what you expose, test it safely, fix what matters and prove it, across applications, APIs, cloud, networks, identities and AI.', ctas: [btn('/pricing/', 'See plans and pricing'), btn('/login/', 'Login', 'secondary', '')], visual: dashboardMock() })}
-${section(`<ul class="stats compact" data-reveal aria-label="Capabilities by status"><li><b data-count="${counts.available}">${counts.available}</b><span>${badge('available')} capabilities available today</span></li><li><b>${counts.integration}</b><span>${badge('integration')} through integrations</span></li><li><b>${counts.planned}</b><span>${badge('planned')} on the roadmap</span></li></ul>${statusLegend()}`, { cls: 'tight' })}
-${section(`${sectionHead({ kicker: 'Capabilities', title: 'Everything the platform covers', center: true, id: 'cap-h' })}${groups}
-<div class="group" data-reveal><h3 class="group-title">AI Security Center</h3>${grid([linkCard({ href: '/ai-security/', ic: 'sparkle', title: 'AI Security Center', text: 'AI that helps defend you, and security for the AI you build.', impact: 'Use AI safely and securely.' }, 0), linkCard({ href: '/ai-security/governance/', ic: 'layers', title: 'AI Governance', text: 'Inventory, risk register and approvals for AI systems.' }, 1), linkCard({ href: '/ai-security/red-teaming/', ic: 'alert', title: 'AI Red Teaming', text: 'Controlled, authorised attacks on your AI systems.' }, 2)], 3)}</div>`, { label: 'cap-h' })}
-${section(`${sectionHead({ kicker: 'How it works', title: 'Six steps, one platform', center: true, id: 'hw-h' })}${steps(HOW_IT_WORKS)}`, { label: 'hw-h', cls: 'tint' })}
-${ctaBand()}`;
-  return { path: '/platform/', title: 'Platform overview', description: 'Every capability of the unified cybersecurity platform: attack surface, vulnerabilities, applications, APIs, cloud, networks, identities, compliance and AI.', body };
-}
-
-export function modulePage(m) {
-  const ex = m.example ? EXAMPLES[m.example] : null;
-  const related = m.services.map(serviceBySlug).filter(Boolean);
-  const visual = `<div class="module-art" aria-hidden="true"><span class="module-art-ico">${icon(m.icon)}</span><ul>${m.features.slice(0, 4).map(([t]) => `<li>${icon('check')}${esc(t)}</li>`).join('')}</ul></div>`;
-  const extras = m.clouds ? `<div class="pill-row" data-reveal><p class="eco-label">Supported clouds</p>${tiles(m.clouds, 'tiles-strong')}</div>` : m.frameworks ? `<div class="pill-row" data-reveal><p class="eco-label">Frameworks we map to</p>${tiles(m.frameworks, 'tiles-strong')}</div>` : '';
-  const faqItems = [...m.faq];
-  const body = `${pageHero({ crumbs: [['/', 'Home'], ['/platform/', 'Platform'], [`/platform/${m.slug}/`, m.title]], kicker: m.title, title: esc(m.headline), lead: m.lead, ctas: [btn('/consultation/', 'Book a Consultation'), btn('/pricing/', 'See plans', 'secondary', '')], visual })}
-${section(`${sectionHead({ kicker: 'The problem', title: 'Why this matters', id: 'pr-h' })}${grid(m.problems.map((p, i) => `<article class="card challenge" data-reveal style="--i:${i}"><span class="card-ico warn">${icon('alert')}</span><p>${esc(p)}</p></article>`), 3)}`, { label: 'pr-h', cls: 'tint' })}
-${section(`${sectionHead({ kicker: 'The solution', title: 'How we help', lead: m.oneLine, id: 'hh-h' })}${extras}${statusLegend()}${grid(m.features.map((f, i) => featureCard(f, f[2] === 'planned' ? 'clock' : f[2] === 'integration' ? 'link' : 'check', i)), 3)}`, { label: 'hh-h' })}
-${ex ? section(`<div class="split">${sectionHead({ kicker: 'Explained simply', title: 'What a finding looks like', lead: 'Every issue is explained for business owners first. Engineers open the technical details.', id: 'ex-h' })}${finding(ex)}</div>`, { label: 'ex-h', cls: 'tint' }) : ''}
-${section(`<div class="split">${sectionHead({ kicker: 'Business benefit', title: 'What you get', id: 'bb-h' })}<div data-reveal>${checkList(m.benefits, 'big')}</div></div>`, { label: 'bb-h' })}
-${related.length ? section(`${sectionHead({ kicker: 'Related services', title: 'Need experts to run it for you?', center: true, id: 'rs-h' })}${grid(related.map((s, i) => linkCard({ href: `/services/${s.slug}/`, ic: s.icon, title: s.short, text: s.intro, status: s.status }, i)), 3)}`, { label: 'rs-h', cls: 'tint' }) : ''}
-${faq(faqItems)}
-${ctaBand()}`;
-  return { path: `/platform/${m.slug}/`, title: m.title, description: `${m.title}: ${m.lead}`.slice(0, 300), body, faq: faqItems };
-}

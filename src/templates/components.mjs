@@ -158,3 +158,31 @@ export function plansBlock({ level = 'h2' } = {}) {
   <div class="grid g4 plans">${cards}</div>
   <ul class="plan-facts" aria-label="Plan terms"><li>${icon('check')}No free plan</li><li>${icon('check')}No free trial</li><li>${icon('check')}Billed in INR or USD</li><li>${icon('check')}Annual billing saves 20%</li></ul>`;
 }
+
+/* ---------- Richer page blocks (shared by every page template) ---------- */
+
+/** A summary card for the page hero: title, then rows of [icon, bold, small]. */
+export const heroCard = (title, rows) => `<div class="about-visual" aria-hidden="true"><p class="eyebrow">${esc(title)}</p>${rows.map(([ic, b, s], i) => `<div class="aq" style="--k:${i}"><span class="card-ico">${icon(ic)}</span><div><b>${esc(b)}</b><span>${esc(s)}</span></div></div>`).join('')}</div>`;
+
+/** A gradient insight card. */
+export const quoteCard = (text, footer) => `<blockquote class="about-quote" data-reveal><span class="aq-mark" aria-hidden="true">“</span><p>${esc(text)}</p>${footer ? `<footer>${esc(footer)}</footer>` : ''}</blockquote>`;
+
+/** A row of facts that count up. items: [number, label]. */
+export const statStrip = (items, label) => `<ul class="stats" data-reveal aria-label="${esc(label)}">${items.map(([n, l]) => `<li><b data-count="${n}">${n}</b><span>${esc(l)}</span></li>`).join('')}</ul>`;
+
+/** Cards for who something is for. items: [icon, title, text]. */
+export const audienceGrid = (items) => grid(items.map(([ic, t, x], i) => `<article class="card audience" data-reveal style="--i:${i}"><span class="card-ico">${icon(ic)}</span><div><h3>${esc(t)}</h3><p>${esc(x)}</p></div></article>`), items.length % 3 === 0 ? 3 : 2);
+
+/** Promises with a shield tick. */
+export const promises = (items) => `<ul class="promises">${items.map((x, i) => `<li style="--k:${i}">${icon('shieldCheck')}<span>${esc(x)}</span></li>`).join('')}</ul>`;
+
+/** Icon cards: [icon, title, text]. */
+export const iconCards = (items, cols = 3) => grid(items.map(([ic, t, x], i) => `<article class="card why-card" data-reveal style="--i:${i % 6}"><span class="card-ico">${icon(ic)}</span><h3>${esc(t)}</h3><p>${esc(x)}</p></article>`), cols);
+
+/** Plan comparison table; scrolls sideways on small screens with the feature column fixed. */
+export function compareTable(rows, plans) {
+  const cell = (v) => v === true ? `<td class="yes"><span aria-hidden="true">✓</span><span class="sr-only">Included</span></td>` : v === false ? `<td class="no"><span aria-hidden="true">—</span><span class="sr-only">Not included</span></td>` : `<td>${esc(v)}</td>`;
+  return `<div class="compare-wrap" role="region" aria-labelledby="cmp-h" tabindex="0"><table class="compare"><caption class="sr-only">Features included in each plan</caption>
+    <thead><tr><th scope="col">Feature</th>${plans.map((p) => `<th scope="col"${p.popular ? ' class="pop"' : ''}>${esc(p.name)}</th>`).join('')}</tr></thead>
+    <tbody>${rows.map(([f, ...v]) => `<tr><th scope="row">${esc(f)}</th>${v.map(cell).join('')}</tr>`).join('')}</tbody></table></div>`;
+}

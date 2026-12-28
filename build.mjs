@@ -12,7 +12,8 @@ import { MODULES } from './src/data/modules.mjs';
 import { SERVICES } from './src/data/services.mjs';
 import { SITE } from './src/data/site.mjs';
 import { layout, LOGO_PATHS } from './src/templates/layout.mjs';
-import { home, modulePage, platformOverview } from './src/templates/pages.mjs';
+import { home } from './src/templates/pages.mjs';
+import * as X from './src/templates/rich-pages.mjs';
 import * as P from './src/templates/pages2.mjs';
 
 const ROOT = dirname(fileURLToPath(import.meta.url));
@@ -20,13 +21,13 @@ const DIST = join(ROOT, 'dist');
 
 export function allPages() {
   return [
-    home(), P.aboutPage(), platformOverview(), ...MODULES.map(modulePage),
+    home(), P.aboutPage(), X.platformOverview(), ...MODULES.map(X.modulePage),
     P.aiPage(), P.aiSubPage('governance'), P.aiSubPage('redTeaming'),
-    P.solutionsPage(), P.servicesIndex(), ...SERVICES.map(P.servicePage),
-    P.industriesIndex(), ...INDUSTRIES.map(P.industryPage),
-    P.resourcesPage(), P.blogIndex(), ...ARTICLES.map(P.articlePage), P.caseStudiesPage(), P.sampleReportPage(),
-    P.trustPage(), P.pricingPage(), P.contactPage(), P.loginPage(), P.consultationPage(),
-    P.privacyPage(), P.termsPage(), P.cookiesPage(), P.notFoundPage(),
+    X.solutionsPage(), X.servicesIndex(), ...SERVICES.map(X.servicePage),
+    X.industriesIndex(), ...INDUSTRIES.map(X.industryPage),
+    X.resourcesPage(), X.blogIndex(), ...ARTICLES.map(X.articlePage), X.caseStudiesPage(), P.sampleReportPage(),
+    X.trustPage(), X.pricingPage(), X.contactPage(), P.loginPage(), X.consultationPage(),
+    X.privacyPage(), X.termsPage(), P.cookiesPage(), P.notFoundPage(),
   ];
 }
 
