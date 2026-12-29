@@ -53,7 +53,7 @@ export const SOLUTIONS = [
   { slug: 'know-your-attack-surface', title: 'Know your attack surface', icon: 'radar', text: 'Find everything you expose to the internet and watch it for changes.', links: [['/platform/attack-surface-management/', 'Attack Surface Management'], ['/services/attack-surface-management/', 'ASM service']] },
   { slug: 'continuous-testing', title: 'Continuous penetration testing', icon: 'refresh', text: 'Order a pentest like any other service, follow it live and retest fixes in one click.', links: [['/services/vapt/', 'VAPT'], ['/platform/vulnerability-management/', 'Vulnerability Management']] },
   { slug: 'secure-your-cloud', title: 'Secure your cloud', icon: 'cloud', text: 'Read-only checks across AWS, Azure, Google Cloud, Oracle and Alibaba.', links: [['/platform/cloud-security/', 'Cloud Security'], ['/services/cloud-security-assessment/', 'Cloud assessment']] },
-  { slug: 'pass-your-audit', title: 'Pass your audit with evidence', icon: 'flag', text: 'Results mapped to ISO 27001, SOC 2, PCI DSS and more, with a certificate anyone can verify.', links: [['/platform/compliance/', 'Compliance and Governance'], ['/services/security-compliance/', 'Compliance assessment']] },
+  { slug: 'pass-your-audit', title: 'Pass your audit with evidence', icon: 'flag', text: 'Results mapped to ISO 27001, SOC 2, PCI DSS and more, with a certificate of testing.', links: [['/platform/compliance/', 'Compliance and Governance'], ['/services/security-compliance/', 'Compliance assessment']] },
   { slug: 'secure-your-ai', title: 'Secure your AI', icon: 'sparkle', text: 'Test chatbots, AI APIs, models and agents, and govern how AI is used.', links: [['/ai-security/', 'AI Security Center'], ['/services/ai-llm-security-assessment/', 'AI and LLM assessment']] },
   { slug: 'for-security-partners', title: 'For MSSPs and security partners', icon: 'building', text: 'Run many clients from one platform: isolated workspaces, roles, scopes and reports.', links: [['/platform/unified-security-management/', 'Unified Security Management'], ['/pricing/', 'Plans']] },
 ];
@@ -73,7 +73,7 @@ export const HERO_ROTATOR = [
   ['Web Apps, Tested Safely.', 'OWASP Top 10 testing with safe, non-destructive proof.'],
   ['No Exposed Secrets.', 'Exposed .env, .git and backup files found, with redacted proof.'],
   ['Audit-Ready Evidence.', 'Results mapped to ISO 27001, SOC 2, PCI DSS, GDPR and NIST CSF.'],
-  ['Certificates You Can Share.', 'A sealed certificate of testing anyone can verify by QR code.'],
+  ['Certificates You Can Share.', 'Find the certificate with your published report in the client portal.'],
   ['Risk in Plain Language.', 'Every issue explained for leaders, with technical details for engineers.'],
   ['An Emergency Stop.', 'Your emergency contact can halt all testing instantly.'],
   ['Two-Person Approval.', 'Intrusive tests and reports need a second, senior approver.'],
@@ -144,7 +144,7 @@ export const HOW_IT_WORKS = [
   ['target', 'Test safely', 'Automated and expert testing inside the scope you sign.'],
   ['trend', 'Prioritise', 'An analyst reviews every finding and ranks it by real risk.'],
   ['refresh', 'Fix and retest', 'Clear fix steps, then a one-click retest confirms each fix.'],
-  ['award', 'Prove it', 'Reports, compliance mapping and a certificate anyone can verify.'],
+  ['award', 'Prove it', 'Reports, compliance mapping and a certificate of testing.'],
 ];
 
 export const WHY = [

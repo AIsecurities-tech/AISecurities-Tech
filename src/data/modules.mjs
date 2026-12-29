@@ -396,7 +396,7 @@ export const MODULES = [
       ['Evidence from every test', 'Signed scopes, reports, fix history and the activity log as evidence.', A],
       ['Exception management', 'Accepted risks with reasons, approvers and expiry dates.', A],
       ['Remediation tracking', 'Open issues per control, with deadlines.', A],
-      ['Certificate of testing', 'A certificate anyone can verify, without seeing a finding.', A],
+      ['Certificate of testing', 'View the certificate with your published report in the portal. Public verification is not available.', A],
       ['Evidence repository', 'Documents and screenshots stored with integrity checks.', P],
       ['Audit preparation', 'Gap analysis and an auditor workspace.', P],
       ['Policy management', 'Policies with owners and review dates.', P],

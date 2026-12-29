@@ -5,7 +5,7 @@
  */
 import { ARTICLES, HOW_IT_WORKS, INDUSTRIES, PLANS, PRICING_FAQ, SOLUTIONS } from '../data/content.mjs';
 import { EXAMPLES, MODULES, MODULE_GROUPS } from '../data/modules.mjs';
-import { AUDIENCE_BY_GROUP, AUDIENCE_BY_SERVICE_GROUP, DISCLOSURE_STEPS, INDUSTRY_EXAMPLE, INDUSTRY_FAQ, MODULE_FAQ, NEXT_STEPS, PLAN_COMPARE, PLAN_INCLUDES, PRICING_EXTRA_FAQ, SAFETY_PROMISES, SAFETY_STEPS, SOLUTION_POINTS } from '../data/rich.mjs';
+import { AUDIENCE_BY_GROUP, AUDIENCE_BY_SERVICE_GROUP, INDUSTRY_EXAMPLE, INDUSTRY_FAQ, MODULE_FAQ, NEXT_STEPS, PLAN_COMPARE, PLAN_INCLUDES, PRICING_EXTRA_FAQ, SAFETY_PROMISES, SAFETY_STEPS, SOLUTION_POINTS } from '../data/rich.mjs';
 import { SERVICES, SERVICE_GROUPS, SHARED_FAQ, STEPS } from '../data/services.mjs';
 import { SITE, STATUS } from '../data/site.mjs';
 import { audienceGrid, badge, btn, checkList, compareTable, ctaBand, dashboardMock, faq, featureCard, finding, grid, heroCard, iconCards, linkCard, pageHero, plansBlock, promises, quoteCard, section, sectionHead, statStrip, statusLegend, steps, tiles } from './components.mjs';
@@ -69,7 +69,7 @@ export function servicesIndex() {
   const offered = SERVICES.filter((s) => s.status === 'available').length;
   const visual = heroCard('How we work', [['fingerprint', 'Authorised', 'Ownership proof and a signed scope before any test.'], ['users', 'Reviewed by people', 'A second analyst checks every finding.'], ['refresh', 'Closed with proof', 'Retests confirm every fix in your report.']]);
   const groups = SERVICE_GROUPS.map((g) => `<div class="group" data-reveal><h3 class="group-title">${esc(g.title)}</h3>${grid(SERVICES.filter((s) => s.group === g.id).map(serviceCard), 3)}</div>`).join('');
-  const why = [['eye', 'Plain-language results', 'Every finding explained for leaders, with technical depth for engineers.'], ['shieldCheck', 'Safe by design', 'Production-safe tests, rate limits and an emergency stop.'], ['layers', 'Delivered in the platform', 'Follow progress live; findings, comments and retests in one place.'], ['trend', 'Ranked by real risk', 'CVSS, EPSS, CISA KEV and how important each asset is.'], ['award', 'Proof you can share', 'Reports, compliance mapping and a verifiable certificate.'], ['refresh', 'Retests included', 'Confirm each fix without starting a new engagement.']];
+  const why = [['eye', 'Plain-language results', 'Every finding explained for leaders, with technical depth for engineers.'], ['shieldCheck', 'Safe by design', 'Production-safe tests, rate limits and an emergency stop.'], ['layers', 'Delivered in the platform', 'Follow progress live; findings, comments and retests in one place.'], ['trend', 'Ranked by real risk', 'CVSS, EPSS, CISA KEV and how important each asset is.'], ['award', 'Proof you can share', 'Reports, compliance mapping and a certificate of testing.'], ['refresh', 'Retests included', 'Confirm each fix without starting a new engagement.']];
   const body = `${pageHero({ crumbs: [['/', 'Home'], ['/services/', 'Services']], kicker: 'Security services', title: 'Expert security services, <span class="grad">always authorised and in scope</span>', lead: 'Penetration testing, cloud and AI assessments, compliance and response, delivered by security engineers through one platform.', ctas: [btn('/consultation/', 'Book a Consultation'), btn('/pricing/', 'See plans', 'secondary', '')], visual })}
 ${section(statStrip([[SERVICES.length, 'security services'], [offered, 'offered today'], [STEPS.length, 'steps in every engagement'], [SERVICE_GROUPS.length, 'service areas']], 'Services in numbers'), { cls: 'tight' })}
 ${section(`${statusLegend()}${groups}`)}
@@ -103,7 +103,7 @@ ${section(`${sectionHead({ kicker: 'Who it is for', title: 'Who asks for this se
 ${promiseSplit(`<div>${sectionHead({ kicker: 'Safety', title: 'Testing you can defend to your board', lead: 'Production-safe profiles, rate limits, a signed window and a second-person approval for anything intrusive.', id: 'sf-h' })}</div>`)}
 ${related.length ? section(`${sectionHead({ kicker: 'Related services', title: 'Often booked together', center: true, id: 'rl-h' })}${grid(related.map(serviceCard), 3)}`, { label: 'rl-h' }) : ''}
 ${faq(faqItems)}
-${ctaBand({ title: `Talk to us about ${s.short}.`, text: 'Tell us what you need to protect. A security expert replies within one business day.', primary: [cta, 'Book a Consultation'], secondary: ['/pricing/', 'See plans'] })}`;
+${ctaBand({ title: `Talk to us about ${s.short}.`, text: 'Tell us what you need to protect.', primary: [cta, 'Book a Consultation'], secondary: ['/pricing/', 'See plans'] })}`;
   return { path: `/services/${s.slug}/`, title: s.title, description: `${s.title}: ${s.intro}`.slice(0, 300), body, faq: faqItems };
 }
 
@@ -220,14 +220,13 @@ ${ctaBand()}`;
 export function trustPage() {
   const data = [['lock', 'Encrypted everywhere', 'Encryption in transit and at rest.'], ['globe', 'Your data region', 'Choose where each client’s data is stored.'], ['building', 'Isolated workspaces', 'Every client’s data, users and reports kept apart and checked by automated tests.'], ['sparkle', 'No AI training on your data', 'Your data is never used to train AI models. AI output is reviewed by people.'], ['doc', 'Tamper-evident activity log', 'Who did what, and when, in a hash-chained log you can export.'], ['box', 'Secure development', 'Signed container images, dependency scanning and secrets kept out of code.']];
   const visual = heroCard('Our safety model', [['fingerprint', 'Ownership first', 'No test until you prove the asset is yours.'], ['pen', 'Signed scope', 'Only the assets, window and tests you approve.'], ['power', 'Emergency stop', 'Your contact can halt everything at once.']]);
-  const body = `${pageHero({ crumbs: [['/', 'Home'], ['/trust/', 'Trust']], kicker: 'Trust and security', title: 'A security company <span class="grad">should be the safest one</span>', lead: 'How we keep testing safe, protect your data and handle vulnerability reports.', ctas: [btn('#disclosure', 'Report a vulnerability', 'secondary', '')], visual })}
+  const body = `${pageHero({ crumbs: [['/', 'Home'], ['/trust/', 'Trust']], kicker: 'Trust and security', title: 'A security company <span class="grad">should be the safest one</span>', lead: 'How we keep testing safe, protect your data and approach responsible disclosure.', ctas: [btn('#disclosure', 'Disclosure guidance', 'secondary', '')], visual })}
 ${section(statStrip([[SAFETY_STEPS.length, 'safety controls on every test'], [6, 'access roles, checked on every request'], [0, 'unreviewed findings sent to clients'], [0, 'certifications claimed that we do not hold']], 'Trust in numbers'), { cls: 'tight' })}
 ${section(`${sectionHead({ kicker: 'Safe testing', title: 'Six controls on every test', center: true, id: 'st-h' })}${steps(SAFETY_STEPS)}`, { label: 'st-h', cls: 'tint' })}
 ${section(`${sectionHead({ kicker: 'Data protection', title: 'How we protect your data', center: true, id: 'dp-h' })}${iconCards(data)}`, { label: 'dp-h' })}
 ${promiseSplit(`<div>${sectionHead({ kicker: 'Our promises', title: 'Enforced in the product, not just written down', lead: 'Each promise is checked by the platform and recorded in the audit log.', id: 'op-h' })}</div>`, 'What we will never do')}
 ${section(`<div class="grid g2"><div class="card" data-reveal><span class="card-ico">${icon('award')}</span><h2 class="h3">Certifications</h2><p>We do not claim certifications we do not hold. Our own certification plans are listed here with their real status.</p><ul class="status-list"><li><span>ISO/IEC 27001</span><span class="badge badge-planned">Planned</span></li><li><span>SOC 2 Type II</span><span class="badge badge-planned">Planned</span></li></ul></div>
-<div class="card" id="disclosure" data-reveal style="--i:1"><span class="card-ico">${icon('bug')}</span><h2 class="h3">Responsible disclosure</h2><p>Found a vulnerability in our website or platform? Email <a href="mailto:${esc(SITE.securityEmail)}">${esc(SITE.securityEmail)}</a> with the details. Please give us reasonable time to fix it before sharing it publicly, and do not access other people’s data.</p></div></div>
-<div class="group">${sectionHead({ kicker: 'Disclosure process', title: 'What happens when you report an issue', center: true, id: 'dpr-h' })}${steps(DISCLOSURE_STEPS)}</div>`)}
+<div class="card" id="disclosure" data-reveal style="--i:1"><span class="card-ico">${icon('bug')}</span><h2 class="h3">Responsible disclosure</h2><p>Found a vulnerability in our website or platform? We do not publish a security reporting address here. Do not send vulnerability details through the sales form or post them publicly. If you already have a trusted contact for your engagement, ask them how to report the issue privately.</p></div></div>`)}
 ${faq([['Do you use credentials you find during testing?', 'Never. Exposed credentials are reported with redacted proof and never used.'], ['Who can see our findings?', 'Only the people in your workspace and the analysts assigned to it. Viewers never see drafts.'], ['Where is our data stored?', 'In the region you choose, separate from every other client.']])}
 ${ctaBand()}`;
   return { path: '/trust/', title: 'Trust and security', description: 'How we keep security testing safe, protect client data and handle responsible disclosure.', body };
@@ -248,18 +247,16 @@ ${ctaBand({ primary: ['/contact/', 'Talk to sales'], secondary: ['/login/', 'Log
 
 /* ---------- Contact and consultation ---------- */
 const contactAside = () => `<aside class="contact-aside" data-reveal>
-  <div class="card"><span class="card-ico">${icon('mail')}</span><h2 class="h3">Email us</h2><p><a href="mailto:${esc(SITE.email)}">${esc(SITE.email)}</a></p><p class="muted small">Sales: <a href="mailto:${esc(SITE.salesEmail)}">${esc(SITE.salesEmail)}</a></p></div>
-  <div class="card"><span class="card-ico">${icon('clock')}</span><h2 class="h3">Reply within one business day</h2><p>From a security engineer, not a sales script.</p></div>
   <div class="card"><span class="card-ico">${icon('card')}</span><h2 class="h3">Know your plan?</h2><p><a href="/pricing/">Compare plans in INR or USD</a></p></div>
   <div class="card"><span class="card-ico">${icon('shieldCheck')}</span><h2 class="h3">Found a vulnerability?</h2><p><a href="/trust/#disclosure">Responsible disclosure</a></p></div>
 </aside>`;
-const CONTACT_FAQ = [['How quickly will you reply?', 'Within one business day, from a security engineer.'], ['Is there a trial or a demo?', 'No. There is no free plan and no free trial. We help you choose the right paid plan and agree a scope before any testing starts.'], ['What should I include in my message?', 'The assets you want to protect (domains, apps, APIs, clouds) and any deadline, such as an audit or a customer review.']];
+const CONTACT_FAQ = [['Is there a trial or a demo?', 'No. There is no free plan and no free trial. We help you choose the right paid plan and agree a scope before any testing starts.'], ['What should I include in my message?', 'The assets you want to protect (domains, apps, APIs, clouds) and any deadline, such as an audit or a customer review.']];
 const formPage = (path, title, description, heroTitle, lead, type, visual) => ({ path, title, description, faq: CONTACT_FAQ, body: `${pageHero({ crumbs: [['/', 'Home'], [path, title]], kicker: title, title: heroTitle, lead, visual })}
 <section class="section"><div class="container form-layout">${leadForm(type)}${contactAside()}</div></section>
-${section(`${sectionHead({ kicker: 'What happens next', title: 'From message to first results', center: true, id: 'nx-h' })}${steps(NEXT_STEPS)}`, { label: 'nx-h', cls: 'tint' })}
+${section(`${sectionHead({ kicker: 'Working together', title: 'From inquiry to testing', center: true, id: 'nx-h' })}${steps(NEXT_STEPS)}`, { label: 'nx-h', cls: 'tint' })}
 ${faq(CONTACT_FAQ)}` });
 
-export const contactPage = () => formPage('/contact/', 'Contact', 'Contact the sales team about plans, pricing, partnerships or references.', 'Talk to <span class="grad">our team</span>', 'Questions about plans, pricing or partnerships. We reply within one business day.', 'sales',
+export const contactPage = () => formPage('/contact/', 'Contact', 'Contact the sales team about plans, pricing, partnerships or references.', 'Talk to <span class="grad">our team</span>', 'Ask about plans, pricing or partnerships.', 'sales',
   heroCard('We can help with', [['card', 'Choosing a plan', 'Starter to Enterprise, in INR or USD.'], ['building', 'Partnerships', 'MSSPs and consultancies.'], ['users', 'References', 'Shared with permission.']]));
 export const consultationPage = () => formPage('/consultation/', 'Security consultation', 'Book a consultation with a security expert about your applications, cloud, networks or AI.', 'Talk to a <span class="grad">security expert</span>', 'Tell us what you need to protect, or which service you are interested in.', 'consultation',
   heroCard('In your consultation', [['target', 'Your attack surface', 'What you expose and where to start.'], ['shieldCheck', 'The right service', 'VAPT, cloud, API, AI or compliance.'], ['pen', 'A clear scope', 'What we will test, when and how.']]));
@@ -269,7 +266,7 @@ const legal = (path, title, description, sections) => ({ path, title, descriptio
 <section class="section"><div class="container article-layout">
   <article class="prose">${sections.map(([h, p]) => `<h2 id="${slug(h)}">${esc(h)}</h2><p>${esc(p)}</p>`).join('')}</article>
   <aside class="article-aside"><nav class="toc card" aria-label="On this page"><p class="eyebrow">On this page</p><ol>${sections.map(([h]) => `<li><a href="#${slug(h)}">${esc(h)}</a></li>`).join('')}</ol></nav>
-  <div class="card aside-cta"><span class="card-ico">${icon('mail')}</span><h2 class="h3">Questions?</h2><p><a href="mailto:${esc(SITE.email)}">${esc(SITE.email)}</a></p></div></aside>
+  <div class="card aside-cta"><span class="card-ico">${icon('mail')}</span><h2 class="h3">Questions?</h2><p><a href="/contact/">Contact information</a></p></div></aside>
 </div></section>` });
 
 export const privacyPage = () => legal('/privacy/', 'Privacy policy', 'How this website collects and uses personal information.', [
@@ -277,7 +274,7 @@ export const privacyPage = () => legal('/privacy/', 'Privacy policy', 'How this 
   ['What we collect', 'When you submit a form we collect the details you enter: name, business email, company, phone if given, industry, interested service and message. We do not use advertising or tracking cookies.'],
   ['Why we use it', 'Only to reply to your request and, if you agree, to contact you about it.'],
   ['How long we keep it', 'Requests are kept for up to 12 months unless you become a customer, then deleted.'],
-  ['Your rights', `You can ask to see, correct or delete your information by emailing ${SITE.email}.`],
+  ['Your rights', 'You can ask to see, correct or delete your information. We do not publish a privacy email address here.'],
   ['Changes', 'We will update this page when this policy changes.'],
 ]);
 export const termsPage = () => legal('/terms/', 'Terms and conditions', 'Terms and conditions for using this website, including our rule that no security testing happens without a signed agreement.', [
@@ -286,5 +283,5 @@ export const termsPage = () => legal('/terms/', 'Terms and conditions', 'Terms a
   ['Plans and prices', 'Prices are shown in INR and USD and exclude taxes. There is no free plan and no free trial.'],
   ['Accuracy', 'Features marked Planned are under development and may change.'],
   ['Intellectual property', 'Content on this website belongs to the company unless stated otherwise.'],
-  ['Contact', `Questions about these terms: ${SITE.email}.`],
+  ['Contact', 'We do not publish a legal contact address here.'],
 ]);

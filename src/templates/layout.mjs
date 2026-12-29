@@ -88,7 +88,7 @@ function footer() {
         ${brand()}
         <p>${esc(SITE.tagline)} One platform and expert services for applications, APIs, cloud, networks, identities and AI.</p>
         <ul class="foot-contact">
-          <li>${icon('mail')}<a href="mailto:${esc(SITE.email)}">${esc(SITE.email)}</a></li>
+          <li>${icon('mail')}<a href="/contact/">Contact information</a></li>
           ${SITE.phone ? `<li>${icon('phone')}<span>${esc(SITE.phone)}</span></li>` : ''}
           ${SITE.address ? `<li>${icon('building')}<span>${esc(SITE.address)}</span></li>` : ''}
         </ul>
