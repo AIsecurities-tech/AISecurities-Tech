@@ -49,7 +49,7 @@ export const SOLUTION_POINTS = {
   'know-your-attack-surface': ['Subdomains from certificate logs and DNS', 'Email spoofing and TLS checks', 'Scheduled re-checks inside your window'],
   'continuous-testing': ['Engagements followed live in the portal', 'Findings reviewed before you see them', 'One-click retests and closure reports'],
   'secure-your-cloud': ['Read-only role, nothing changed', 'CIS benchmark checks per provider', 'One risk view across all your clouds'],
-  'pass-your-audit': ['ISO 27001, SOC 2, PCI DSS, DPDP and more', 'Signed scopes and audit log as evidence', 'A certificate anyone can verify'],
+  'pass-your-audit': ['ISO 27001, SOC 2, PCI DSS, DPDP and more', 'Signed scopes and audit log as evidence', 'A certificate of testing'],
   'secure-your-ai': ['Prompt injection and data leakage testing (planned)', 'AI governance mapped to NIST AI RMF (planned)', 'AI drafts verified by an analyst today'],
   'for-security-partners': ['Isolated workspace per client', 'Six roles with permission checks', 'Per-client reports and certificates'],
 };
@@ -93,18 +93,10 @@ export const PRICING_EXTRA_FAQ = [
 
 /** What happens after someone contacts us. */
 export const NEXT_STEPS = [
-  ['mail', 'We reply', 'A security engineer replies within one business day.'],
+  ['mail', 'Your inquiry', 'Describe your goals and any deadlines.'],
   ['calendar', 'A short call', 'We learn what you need to protect and recommend a plan.'],
   ['pen', 'You sign the scope', 'Prove ownership and sign a digital scope in the portal.'],
   ['radar', 'Testing starts', 'Results appear in your portal as analysts review them.'],
-];
-
-/** How we handle a vulnerability report. */
-export const DISCLOSURE_STEPS = [
-  ['mail', 'You report it', 'Email the details to our security address.'],
-  ['eye', 'We confirm', 'We acknowledge your report and investigate it.'],
-  ['refresh', 'We fix it', 'We fix the issue and tell you when it is resolved.'],
-  ['shieldCheck', 'Coordinated disclosure', 'We agree with you when details can be shared publicly.'],
 ];
 
 /** How safety works on every test. */

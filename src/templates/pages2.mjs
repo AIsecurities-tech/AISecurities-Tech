@@ -61,7 +61,7 @@ ${ctaBand({ title: 'Want a report like this for your business?' })}`;
 
 /* ---------- Trust, pricing, company ---------- */
 export function aboutPage() {
-  const questions = [['radar', 'Are we exposed?', 'Every domain, app, API, cloud account and server you run, in one view.'], ['refresh', 'Are we fixing it?', 'Owners, deadlines and retests that confirm each fix.'], ['award', 'Can we prove it?', 'Reports, compliance mapping and a certificate anyone can verify.']];
+  const questions = [['radar', 'Are we exposed?', 'Every domain, app, API, cloud account and server you run, in one view.'], ['refresh', 'Are we fixing it?', 'Owners, deadlines and retests that confirm each fix.'], ['award', 'Can we prove it?', 'Reports, compliance mapping and a certificate of testing.']];
   const visual = `<div class="about-visual" aria-hidden="true"><p class="eyebrow">The three questions we answer</p>${questions.map(([ic, q, a], i) => `<div class="aq" style="--k:${i}"><span class="card-ico">${icon(ic)}</span><div><b>${esc(q)}</b><span>${esc(a)}</span></div></div>`).join('')}</div>`;
   const pillars = [
     ['layers', 'A unified platform', 'One place to discover, test, prioritise, fix and prove security across applications, APIs, cloud, networks and identities.', [['/platform/', 'Explore the platform']]],
@@ -97,9 +97,9 @@ ${section(`${sectionHead({ kicker: 'Who we work with', title: 'Built for everyon
 <div class="pill-row center about-ind" data-reveal><p class="eco-label">Industries we serve</p><ul class="tiles tiles-strong">${INDUSTRIES.map((d) => `<li><a href="/industries/${d.slug}/">${esc(d.title)}</a></li>`).join('')}</ul></div>`, { label: 'ww-h' })}
 ${section(`<div class="split">${sectionHead({ kicker: 'Our commitments', title: 'Promises we build into the platform', lead: 'Not policies on paper: each one is enforced in the product and recorded in the audit log.', id: 'cm-h' })}<div data-reveal><ul class="promises">${promises.map((x, i) => `<li style="--k:${i}">${icon('shieldCheck')}<span>${esc(x)}</span></li>`).join('')}</ul><a class="text-link" href="/trust/">Read our trust and security approach ${icon('arrow')}</a></div></div>`, { label: 'cm-h', cls: 'tint' })}
 ${section(`${sectionHead({ kicker: 'Work with us', title: 'Let us start a conversation', center: true, id: 'wu-h' })}${grid([
-    linkCard({ href: '/consultation/', ic: 'shieldCheck', title: 'Become a client', text: 'Tell us what you need to protect. A security expert replies within one business day.' }, 0),
+    linkCard({ href: '/consultation/', ic: 'shieldCheck', title: 'Become a client', text: 'Tell us what you need to protect.' }, 0),
     linkCard({ href: '/contact/', ic: 'building', title: 'Partner with us', text: 'MSSPs and consultancies can run their clients on the platform.' }, 1),
-    linkCard({ href: '/trust/#disclosure', ic: 'bug', title: 'Report a vulnerability', text: 'Found an issue in our website or platform? Tell us responsibly.' }, 2),
+    linkCard({ href: '/trust/#disclosure', ic: 'bug', title: 'Responsible disclosure', text: 'Read the guidance before sharing details of a security issue.' }, 2),
   ], 3)}<p class="muted small center about-note">Company registration, leadership and office details will be added here once confirmed.</p>`, { label: 'wu-h' })}
 ${ctaBand()}`;
   return { path: '/about/', title: 'About us', description: `${SITE.brand} makes enterprise cybersecurity simple, visible and manageable, with one unified platform, expert security engineers and AI security.`, body };

@@ -32,7 +32,7 @@ export const SERVICES = [
     intro: 'A complete check of your websites, applications, APIs and servers: automated scanning for breadth, and expert manual testing for depth.',
     problem: 'Customers, partners and regulators ask for a recent penetration test. A test that only lists scanner output does not show real risk or help your team fix it.',
     assess: ['Websites and web applications', 'APIs', 'Internet-facing servers and services', 'Authentication and access control', 'Configuration and encryption', 'Known vulnerabilities (CVEs)'],
-    deliverables: ['Executive summary in plain language', 'Technical report with evidence and fix steps', 'Risk-ranked list of findings in the portal', 'Retest and closure report', 'Certificate of testing anyone can verify'],
+    deliverables: ['Executive summary in plain language', 'Technical report with evidence and fix steps', 'Risk-ranked list of findings in the portal', 'Retest and closure report', 'Certificate of testing'],
     benefits: ['A report you can share with customers and auditors', 'Clear priorities instead of a long list', 'Proof that issues were fixed'],
     faq: [['How long does a VAPT take?', 'It depends on the scope. We agree the timeline in the scoping call and show progress live in the portal.']] },
   { slug: 'web-application-penetration-testing', title: 'Web Application Penetration Testing', short: 'Web application testing', icon: 'code', group: 'offensive', status: A, module: 'application-security',
